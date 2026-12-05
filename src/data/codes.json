@@ -1,56 +1,87 @@
 {
-  "checked_at": "2026-12-04T07:00:00+08:00",
+  "checked_at": "2026-12-05T18:40:00+08:00",
   "checked_tz": "Asia/Shanghai (UTC+8)",
   "official_listing": {
-    "checked_at": "2026-12-05T06:35:00+08:00",
-    "source": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
+    "checked_at": "2026-12-05T18:35:00+08:00",
+    "source": "https://www.roblox.com/games/134649509355224/Snipe-For-Animals",
     "listing_description_contains_code_strings": false,
-    "note": "The official listing description explains the loop, the animals, zones, instruments, Breath and offline Cash. It prints no promo codes."
+    "note": "The official listing description explains the loop only; it prints no promo codes. Every code row below comes from dated public player reports and trackers, cross-checked on 5 December 2026."
   },
-  "publication_rule": "A row shows as active only when two or more independent dated reports agree on the exact string. The reward is attributed to its own row: a reward named by fewer than two independent sources is labelled reported and carries a verify-in-game line. No row names the site it was read from. Codes are checked by date, not by cadence.",
-  "publishable_new_codes": ["WAKEUP", "SNOWY"],
+  "publication_rule": "Active requires 2+ independent dated confirmations that the code works (six agree on both active rows here). Rows where dated reports disagree ship as Reported with the disagreement stated. Expired requires 2+ dated reports that the box rejects the code.",
+  "publishable_new_codes": [
+    "WINTERISCOMING",
+    "R4NG3"
+  ],
   "redemption": {
-    "tier": "T2",
-    "independent_confirmations": 3,
-    "checked_at": "2026-12-04T07:00:00+08:00",
+    "tier": "T1",
+    "independent_confirmations": 4,
+    "checked_at": "2026-12-05T18:40:00+08:00",
     "steps": [
-      "Launch Wake Up An Animal from its Roblox game page and wait in the open field.",
-      "Open the Shop (the gift-icon button on the left side of the screen).",
-      "Scroll to the bottom of the Shop to the code box.",
-      "Type or paste the code exactly as listed — one line, no spaces — and press Redeem.",
-      "The reward lands immediately; each code redeems once per Roblox account."
+      "Launch Snipe For Animals from its Roblox game page.",
+      "Click the Shop button on the left side of the screen.",
+      "Scroll to the bottom of the Shop menu to the code box labelled Enter code here.",
+      "Type the code exactly as shown - capitalisation and digits matter.",
+      "Press REDEEM and check the boost timer appears."
     ]
   },
   "codes": [
     {
-      "string": "WAKEUP",
-      "reward": "1,000 Cash + 192 Breath",
+      "string": "WINTERISCOMING",
+      "reward": "2x Money for 5 minutes",
       "status": "active",
       "publication_verdict": "confirmed",
-      "first_reported": "2026-11-26",
-      "checked_at": "2026-12-04T07:00:00+08:00",
-      "independent_confirmations": 3,
+      "first_reported": "2026-12-02",
+      "checked_at": "2026-12-05",
+      "independent_confirmations": 6,
       "expired": false,
-      "reward_note": "One tracker reports the Breath amount scaling with training progress (175+), so the exact Breath figure can differ per account; the Cash figure agrees across reports."
+      "reward_note": "The boost doubles pen cash while it runs; redeem it during an active hunting session so the five minutes are not wasted."
     },
     {
-      "string": "SNOWY",
-      "reward": "1 Lucky Throw (x1000 luck)",
+      "string": "R4NG3",
+      "reward": "2x Training for 5 minutes",
       "status": "active",
-      "publication_verdict": "confirmed_string",
-      "first_reported": "2026-12-01",
-      "checked_at": "2026-12-04T07:00:00+08:00",
-      "independent_confirmations": 3,
+      "publication_verdict": "confirmed",
+      "first_reported": "2026-11-30",
+      "checked_at": "2026-12-05",
+      "independent_confirmations": 6,
       "expired": false,
-      "reward_note": "Three reports list the code as working; only one states the reward. Type it in capitals, then verify the reward in-game — one report shows it lower-case."
+      "reward_note": "Applies to dummy-stand Range XP only. The string uses the digit 3, not the letter E."
+    },
+    {
+      "string": "100KCCU",
+      "reward": "1 Lucky Snipe (reported)",
+      "status": "reported",
+      "publication_verdict": "disputed",
+      "first_reported": "2026-12-02",
+      "checked_at": "2026-12-05",
+      "independent_confirmations": 0,
+      "expired": false,
+      "reward_note": "Dated reports disagree: two guides listed it working on 3 December, one marked it retired the same day, and a tracker vote share sits near 9% working. Try it once in the Shop box; if it is rejected, treat it as retired."
+    },
+    {
+      "string": "CRIMSON",
+      "reward": "1 Lucky Snipe (it granted)",
+      "status": "expired",
+      "publication_verdict": "expired",
+      "first_reported": "2026-11-30",
+      "checked_at": "2026-12-05",
+      "independent_confirmations": 0,
+      "expired": true,
+      "reward_note": "Dated reports from 30 November to 4 December say the code box now rejects it."
     }
   ],
-  "expired": [],
+  "expired": [
+    {
+      "string": "CRIMSON",
+      "reward": "1 Lucky Snipe (it granted)",
+      "expired_by": "2026-12-04",
+      "note": "Dated reports from 30 November to 4 December say the code box now rejects it."
+    }
+  ],
   "failure_cases": [
-    "A lower-case letter, a trailing space or a pasted line break makes the code fail — copy the exact string.",
-    "Each code redeems once per Roblox account; a second try does nothing.",
-    "There is no separate Codes menu — the box sits at the bottom of the Shop.",
-    "On a laggy server the reward can arrive only after rejoining; rejoin before treating the code as dead.",
-    "Seasonal codes tied to an event can stop working later; the check date above is the last verified read."
+    "A pasted lower-case letter, trailing space or line break makes the code fail - type it exactly as the table shows.",
+    "Milestone codes (for example a followers-celebration reward) are retired after their event window; a rejected milestone string is expected, not a bug.",
+    "A YouTube 'star code' is a Roblox checkout code for buying Robux on roblox.com; it will never work in the in-game Shop box.",
+    "A boost that seems to do nothing was usually redeemed while idle - Money doubles pen income and Training doubles dummy XP, both only while you act."
   ]
 }

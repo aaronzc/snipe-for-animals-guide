@@ -1,30 +1,89 @@
 {
-  "checked_at": "2026-12-05T06:38:00+08:00",
+  "checked_at": "2026-12-05T10:30:00Z",
   "media": {
     "gameIcon": {
       "file": "media/game-icon.png",
       "type": "image/png",
       "width": 512,
       "height": 512,
-      "source_url": "https://thumbnails.roblox.com/v1/games/icons?universeIds=10775965400&size=512x512&format=Png",
-      "basis": "Official Roblox listing icon for universe 10775965400, stored locally for the fan guide under the same lawful-use basis as the rest of this portfolio's game guides.",
-      "sha256_12": "19e593f3499b"
+      "source_url": "https://thumbnails.roblox.com/v1/games/icons?universeIds=10776692342&size=512x512&format=Png",
+      "basis": "Official Roblox listing icon for universe 10776692342, stored locally for the fan guide under the same lawful-use basis as the rest of this portfolio's game guides.",
+      "sha256_12": "2884985dadb9"
     },
     "listingHero": {
       "file": "media/listing-hero.png",
       "type": "image/png",
-      "width": 768,
+      "width": 767,
       "height": 432,
-      "source_url": "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=10775965400&size=768x432&format=Png",
-      "basis": "Official listing media frame for universe 10775965400, stored locally. It is promotional art from the Roblox listing, not a gameplay screenshot, and captions say so.",
-      "sha256_12": "47366844fdac"
+      "source_url": "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=10776692342&size=768x432&format=Png",
+      "basis": "Official listing media frame for universe 10776692342 (served 767x432), stored locally. Promotional art from the Roblox listing, not a gameplay screenshot; captions say so.",
+      "sha256_12": "580290ba0d47"
     },
     "badgeIcons": [
-      { "badge_id": 2796848926703051, "file": "media/badge-2796848926703051.png", "width": 150, "height": 150, "sha256_12": "d4531ceee51a", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 1780437086072117, "file": "media/badge-1780437086072117.png", "width": 150, "height": 150, "sha256_12": "c7e85dedbcc0", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 3077309857073428, "file": "media/badge-3077309857073428.png", "width": 150, "height": 150, "sha256_12": "bcda69547648", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 4197351554663319, "file": "media/badge-4197351554663319.png", "width": 150, "height": 150, "sha256_12": "822aa96cd1e6", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 118719707111572, "file": "media/badge-118719707111572.png", "width": 150, "height": 150, "sha256_12": "c5d53b0a847b", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." }
+      {
+        "badge_id": 425837391874052,
+        "file": "media/badge-425837391874052.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "24d2ec598abf",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 2499257498155134,
+        "file": "media/badge-2499257498155134.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "e9d34dc6b8c3",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 2484816420984930,
+        "file": "media/badge-2484816420984930.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "018c607e7f48",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 4458845893516181,
+        "file": "media/badge-4458845893516181.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "6b6dad31dfca",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 4111552837446335,
+        "file": "media/badge-4111552837446335.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "3724c8eebc5f",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 1668005515947114,
+        "file": "media/badge-1668005515947114.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "da184e261e2f",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 2243048835895296,
+        "file": "media/badge-2243048835895296.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "e26b587dfea2",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      },
+      {
+        "badge_id": 4460329615835675,
+        "file": "media/badge-4460329615835675.png",
+        "width": 150,
+        "height": 150,
+        "sha256_12": "37ef8b34b3e4",
+        "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates."
+      }
     ]
   },
   "declared_none": {

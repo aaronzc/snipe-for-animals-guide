@@ -1,37 +1,38 @@
 {
-  "checked_at": "2026-12-05T06:35:00+08:00",
+  "checked_at": "2026-12-05T18:35:00+08:00",
   "checked_tz": "Asia/Shanghai (UTC+8)",
-  "source": "https://games.roblox.com/v1/games?universeIds=10775965400",
+  "source": "https://games.roblox.com/v1/games?universeIds=10776692342",
   "game": {
-    "id": 10775965400,
-    "rootPlaceId": 122281262593872,
-    "name": "Wake Up An Animal",
-    "canonicalUrl": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
-    "creator": { "id": 159493385, "name": "FixEyeGames", "type": "Group", "hasVerifiedBadge": true },
-    "description": "🎵 WAKE UP AN ANIMAL! 🐾\n\n🎷 Play instruments and WAKE UP amazing animals! \n💨 Train your BREATH to reach farther! \n🐾 Collect 41+ ANIMALS across 8 unique zones! \n🌈 Discover RARE, SECRET & RAINBOW animals! \n🎺 Unlock 20 INSTRUMENTS to boost your LUCK! \n💰 Earn CASH with your animals, even OFFLINE! \n✨ Find INSANE animals with 1 IN TRILLIONS odds! \n🏆 Grow your collection and become the BEST!\n\n🚀 How far can YOU go?",
-    "playing": 5137,
-    "visits": 10236497,
-    "favoritedCount": 18141,
-    "maxPlayers": 5,
-    "created": "2026-11-11T18:42:33.99Z",
-    "updated": "2026-12-03T15:50:55.909Z",
+    "id": 10776692342,
+    "rootPlaceId": 134649509355224,
+    "name": "Snipe For Animals",
+    "canonicalUrl": "https://www.roblox.com/games/134649509355224/Snipe-For-Animals",
+    "creator": {
+      "id": 943135088,
+      "name": "Marde Studios",
+      "type": "Group",
+      "hasVerifiedBadge": true
+    },
+    "description": "🦁 Welcome to Snipe for Animals!\n\nHow to Play:\n🎯 Snipe an animal from as far as you can\n💰 Keep them in your pen to earn money\n🔫 Buy better guns to catch rarer animals\n💪 Train on dummy stands to boost your Range\n🌍 Reach new areas with stronger and rarer animals",
+    "playing": 226451,
+    "visits": 32733675,
+    "favoritedCount": 527122,
+    "maxPlayers": 6,
+    "created": "2026-11-14T19:03:12.724Z",
+    "updated": "2026-12-04T22:29:59.381Z",
     "genre": "All",
     "genre_l1": "Simulation",
-    "genre_l2": "Incremental Simulator",
+    "genre_l2": "Tycoon",
     "universeAvatarType": "MorphToR15",
     "createVipServersAllowed": false,
     "copyingAllowed": false
   },
   "official_facts_used": [
-    "41+ animals across 8 unique zones (listing description)",
-    "20 instruments boost luck (listing description)",
-    "Rare, Secret and Rainbow rarity names (listing description)",
-    "Offline Cash earnings (listing description)",
-    "1-in-trillions rarest odds claim (listing description)",
-    "Breath training extends throw distance (listing description)",
-    "5-player servers, R15 avatar, created 2026-11-11T18:42:33.99Z, listing metadata updated 2026-12-03T15:50:55.909Z (games API)",
-    "playing/visits/favorites are live counts read 5 December 2026 06:35 CST, not a window statistic"
+    "The five How-to-Play lines: snipe far / pen for money / better guns for rarer animals / dummy stands raise Range / new areas with stronger animals (listing description)",
+    "6-player servers, R15 avatar, Simulation-Tycoon genre, created 2026-11-14T19:03:12.724Z, listing metadata updated 2026-12-04T22:29:59.381Z (games API)",
+    "playing/visits/favorites are live counts read 5 December 2026 18:35 CST, not a window statistic",
+    "Rainbow, Mystery and Colossal appear verbatim in the official badge unlock lines (badge API)"
   ],
   "votes": null,
-  "votes_note": "The vote-count endpoint returned 404 for this universe on 5 December 2026; no up/down counts are published on this site."
+  "votes_note": "No vote counts are published on this site; the listing's like/favorite count is the official engagement figure read live."
 }

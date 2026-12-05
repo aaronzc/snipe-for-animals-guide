@@ -1,51 +1,188 @@
 {
-  "checked_at": "2026-12-05T06:40:00+08:00",
-  "basis": "Public community reports read 5 December 2026 (one dedicated fan wiki, one tracker site, one publisher list). Every row below is labelled community or single-source in the page data; none is presented as official. No row names the site it was read from.",
-  "zones": {
-    "count_official": 8,
-    "layout_official": "zones sit in a line outward from the starter field; distance comes from Breath training (listing description)",
-    "named": [
-      { "name": "Frozen Kingdom", "number": 5, "status": "official", "evidence": "Official badge: 'Reach the Frozen Kingdom, zone 5.'" },
-      { "name": "Cosmic Galaxy", "number": null, "status": "community", "evidence": "named in two community reports, checked 29 Nov 2026" },
-      { "name": "Eternal Frost", "number": null, "status": "community", "evidence": "winter zone named in two community reports; said to open beyond Cosmic Galaxy and to hold 12 animals added 28 Nov 2026" },
-      { "name": "Echo Rift", "number": null, "status": "community", "evidence": "named in one community report; placement unestablished" }
-    ],
-    "gaps": "No public source lists all eight zone names or any Breath threshold; those cells stay empty rather than estimated."
-  },
-  "animals": {
-    "count_official": "41+ (listing description)",
-    "named": [
-      { "name": "Rabbit", "zone": "starter field", "status": "community-single", "income_report": "about $4/sec, one player's playthrough" },
-      { "name": "Raccoon", "zone": null, "status": "community-single", "income_report": "about 15,000/sec, one player's playthrough" },
-      { "name": "Elephant", "zone": null, "status": "community-single", "income_report": null },
-      { "name": "Mammoth", "zone": null, "status": "community-single", "income_report": "about 44 billion/sec, one player's playthrough" },
-      { "name": "Dinosaur", "zone": null, "status": "community-single", "income_report": "about 12.5 trillion/sec, one player's playthrough" },
-      { "name": "Obsidian Golem", "zone": "late volcanic-looking area", "status": "community-single", "income_report": "about 150 trillion/sec, one player's playthrough" },
-      { "name": "Frost Sprout", "zone": "Eternal Frost", "status": "community-two", "added_report": "2026-11-28" },
-      { "name": "Eternal Frost Titan", "zone": "Eternal Frost", "rarity": "Secret", "status": "community-two", "added_report": "2026-11-28" }
-    ],
-    "gaps": "Rarities other than Eternal Frost Titan are unlabelled by any public source; the game page names Rare, Secret and Rainbow as rarity families and describes the rarest finds as 1-in-trillions odds."
-  },
-  "rarity_families_official": [
-    { "name": "RARE", "evidence": "listing description" },
-    { "name": "SECRET", "evidence": "listing description" },
-    { "name": "RAINBOW", "evidence": "listing description" },
-    { "name": "Legendary", "evidence": "official badge 'Wake up a Legendary animal or rarer.' — sits above Rare by that wording" }
-  ],
-  "instruments": {
-    "count_official": "20 (listing description: 'Unlock 20 INSTRUMENTS to boost your LUCK')",
-    "named": [],
-    "gaps": "No public source names all 20 instruments; reports describe the first ones as starter wind instruments bought in an in-game shop.",
-    "effects_split_community": "Instruments raise Luck, not range; Breath raises range (three community reports agree, checked 29 Nov 2026)."
-  },
+  "checked_at": "2026-12-05T18:40:00+08:00",
+  "basis": "Player reports from public trackers and guide sites, read 5 December 2026. Nothing here is official listing wording; the game is three weeks old and its numbers moved with the first Winter update, so verify in-game.",
   "mechanics": [
-    { "fact": "Animals sleep in the field and wake when your wake blast reaches them; unknown animals show as a dark silhouette until woken.", "status": "community" },
-    { "fact": "Breath is trained at in-game fans by holding E.", "status": "community" },
-    { "fact": "Zone borders played a piano note as the wave passed, from an update the reports call ECHOBOUND.", "status": "community-single" },
-    { "fact": "The game page states animals earn Cash even while you are offline.", "status": "official" },
-    { "fact": "The Winter Pass doubles Snowflakes from SNOWY animals and raises snowstorm SNOWY chance from 10% to 25% per its own official description.", "status": "official" }
+    {
+      "fact": "Range caps your shot distance: animals past the red MAX RANGE marker in the lane trigger a Too Far! warning instead of a catch, so Range - not aim - is the progression gate.",
+      "status": "community"
+    },
+    {
+      "fact": "A catch comes back as an egg that hatches into an animal with a size and sometimes a mutation; bigger and mutated animals earn more in the pen.",
+      "status": "community"
+    },
+    {
+      "fact": "Pen animals pay cash every second, so filled slots keep earning while you train or roam.",
+      "status": "community"
+    },
+    {
+      "fact": "Equip Best in the My Animals menu swaps your top earners into the open pen slots.",
+      "status": "single report"
+    },
+    {
+      "fact": "A Free Chest stands beside the Gun Shop in the spawn hub; the like-and-join-group requirement and the 2x Money plus 2x Range reward are reported by two independent community write-ups.",
+      "status": "community"
+    },
+    {
+      "fact": "Bounty Hunter posts three daily quests with a free reroll each; finishing all three awards a Mystery Egg.",
+      "status": "single report"
+    },
+    {
+      "fact": "Keyboard scoping: W zooms the sight in, S zooms out (reported for keyboard play).",
+      "status": "single report"
+    },
+    {
+      "fact": "Changing your shot distance along the lane selects which biome herd you hit, once that biome is inside your Range.",
+      "status": "community"
+    }
   ],
+  "range_gates": [
+    {
+      "range": 750,
+      "area": "Savanna",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "range": 3000,
+      "area": "Jungle",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "range": 15000,
+      "area": "Desert",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "range": 50000,
+      "area": "Snow",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "range": 200000,
+      "area": "Swamp",
+      "status": "community",
+      "sources": 2
+    }
+  ],
+  "dummy_stands": [
+    {
+      "name": "Stone Dummy",
+      "cost": "first paid tier",
+      "status": "single report"
+    },
+    {
+      "name": "Gold Dummy",
+      "cost": "$1M",
+      "status": "single report"
+    },
+    {
+      "name": "Candy Dummy",
+      "cost": "$4M",
+      "status": "single report"
+    },
+    {
+      "name": "Ice Dummy",
+      "cost": "$15M",
+      "status": "single report"
+    },
+    {
+      "name": "Coral Dummy",
+      "cost": "$60M",
+      "status": "single report"
+    }
+  ],
+  "guns": [
+    {
+      "name": "Sidekick",
+      "cost": "free",
+      "status": "single report"
+    },
+    {
+      "name": "Bandit Six",
+      "cost": "$30",
+      "status": "single report"
+    },
+    {
+      "name": "Thumper",
+      "cost": "$2K",
+      "status": "single report"
+    },
+    {
+      "name": "Prairie Lever",
+      "cost": "$25K",
+      "status": "single report"
+    },
+    {
+      "name": "Talon",
+      "cost": "$300K",
+      "status": "single report"
+    },
+    {
+      "name": "Bushwhacker",
+      "cost": "$1.5M",
+      "status": "single report"
+    },
+    {
+      "name": "Ridgeback",
+      "cost": "$20M",
+      "status": "single report"
+    },
+    {
+      "name": "Longhorn",
+      "cost": "$300M",
+      "status": "single report"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Savanna",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "name": "Jungle",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "name": "Desert",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "name": "Snow",
+      "status": "community",
+      "sources": 2
+    },
+    {
+      "name": "Swamp",
+      "status": "community",
+      "sources": 2
+    }
+  ],
+  "rarity_families_official": [
+    {
+      "name": "Rainbow",
+      "evidence": "badge unlock line (Chasing Rainbows)"
+    },
+    {
+      "name": "Mystery",
+      "evidence": "badge unlock line (Mystery Solved)"
+    },
+    {
+      "name": "Colossal",
+      "evidence": "badge unlock line (Big Game Hunter)"
+    }
+  ],
+  "rarity_note": "The official badge lines prove a catch ladder that runs from 1-in-25,000 catches (Lucky Shot) to 1-in-1,000,000 catches (One in a Million). Community reports describe Normal, Golden and Rainbow result rolls and Gold or Ruby pen mutations; those names are not official wording.",
   "update_reports": [
-    { "report": "Community reports describe a 'Frozen World' drop of 12 winter animals and three new instruments plus three fans, dated 28 November 2026.", "status": "community", "note": "The official pass record shows the Winter Pass created 26 November 2026 08:54 UTC; a pass creation time is not itself a patch date." }
+    {
+      "report": "Players report a 'Winter is Coming!' update on 5 December 2026, timed to 13:00 UTC, tying the Snow biome, the WINTERISCOMING code and a winter animal set together.",
+      "status": "community",
+      "note": "The official listing was updated 4 December 2026 22:29 UTC carrying the Winter announcement; the exact 13:00 UTC launch hour is a community countdown, not an official stamp - verify in-game."
+    }
   ]
 }
