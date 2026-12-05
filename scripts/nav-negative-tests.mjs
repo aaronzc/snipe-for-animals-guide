@@ -24,11 +24,10 @@ const EXPECTED_PRIMARY = [
   "/badges",
   "/how-to-play",
   "/animals",
-  "/zones",
-  "/instruments",
+  "/range",
 ];
 const EXPECTED_MORE = [];
-const EXPECTED_WEDGE = ["/codes", "/game-passes", "/badges"];
+const EXPECTED_WEDGE = ["/codes", "/how-to-play", "/range"];
 
 if (!existsSync(TARGET)) {
   console.error("out/index.html missing — run the build first");

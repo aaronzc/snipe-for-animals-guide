@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Draw this site's own mark and compose its assets. No game art is used.
 
-The mark is an amber sunrise arc over a dark indigo field, with a
-sound-note glyph centred above it — geometric, stylised, nothing from
-the Roblox game art.
+The mark is a teal double ridge line with an amber crosshair over a dark
+indigo field — geometric, stylised, nothing from the Roblox game art.
 
 Outputs:
     public/mark.png           512x512 source for the favicon builder
@@ -26,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 MEDIA = PUBLIC / "media"
 
-# Colours: dark indigo field, amber sunrise arc, glowing glyph.
+# Colours: dark indigo field, teal ridges, amber crosshair.
 BASE = (18, 12, 38)      # near-black indigo field
 RIM = (82, 72, 132)      # muted rim glow
 GLOW = (252, 186, 56)    # amber sunrise glow
@@ -68,7 +67,7 @@ def _arc_path(cx: float, cy: float, r: float, start_angle: float, end_angle: flo
 
 
 def draw_mark(size: int) -> Image.Image:
-    """Amber sunrise arc over dark indigo field, with a sound-note glyph."""
+    """Teal ridge lines with an amber crosshair over a dark indigo field."""
     s = size * 4
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -76,54 +75,29 @@ def draw_mark(size: int) -> Image.Image:
     # --- dark indigo field (rounded rectangle) ---
     d.rounded_rectangle([0, 0, s - 1, s - 1], radius=int(s * 0.22), fill=BASE)
 
-    # --- amber sunrise arc: a warm gradient arc in the upper-left ---
-    cx, cy = s * 0.5, s * 0.5
-    arc_r = s * 0.38
-    # draw the arc as a filled sector: many triangles from centre
-    # we'll use a polygon approximation with many spokes
-    arc_start = 135   # pointing up-left
-    arc_end   = 315   # going clockwise down-right, covering 180 degrees
-    # build a fan of triangles from centre to the arc
-    steps = 64
-    for i in range(steps + 1):
-        a1 = math.radians(arc_start + (arc_end - arc_start) * i / steps)
-        a2 = math.radians(arc_start + (arc_end - arc_start) * (i + 1) / steps)
-        # interpolate colour along the arc: amber at start, warm gold at middle, soft orange at end
-        t = i / steps
-        # warm colour ramp: (252,186,56) -> (255,165,0) -> (255,215,0)
-        if t < 0.5:
-            r = int(252 + 3 * (2 * t))
-            g = int(186 - 186 * (2 * t))
-            b = int(56 - 56 * (2 * t))
-        else:
-            t2 = (t - 0.5) * 2
-            r = int(255 - t2 * 50)
-            g = int(165 + t2 * 50)
-            b = int(0 + t2 * 255)
-        color = (r, g, b)
-        # two triangles per step
-        x1 = cx + arc_r * math.cos(a1)
-        y1 = cy + arc_r * math.sin(a1)
-        x2 = cx + arc_r * math.cos(a2)
-        y2 = cy + arc_r * math.sin(a2)
-        d.polygon([cx, cy, x1, y1, x2, y2], fill=color)
+    TEAL = (47, 191, 164)
+    TEAL_DEEP = (29, 125, 108)
+    AMBER = (242, 201, 76)
 
-    # --- sound-note glyph: a simple stylised note ---
-    # Note head: an ellipse at the centre
-    note_head_r = s * 0.13
-    d.ellipse([cx - note_head_r, cy - note_head_r * 1.5, cx + note_head_r, cy + note_head_r * 0.5], fill=IRIS)
+    def u(v):  # 64-unit viewBox -> raster scale
+        return s * v / 64.0
 
-    # Note stem: a rectangle below the head
-    stem_w = s * 0.025
-    stem_h = s * 0.35
-    d.rectangle([cx - stem_w / 2, cy + note_head_r * 0.5, cx + stem_w / 2, cy + note_head_r * 0.5 + stem_h], fill=IRIS)
+    # --- two ridge lines (lower half) ---
+    d.line([u(4), u(54), u(24), u(40), u(38), u(48), u(60), u(34)],
+           fill=TEAL, width=max(2, int(u(3))), joint="curve")
+    d.line([u(4), u(60), u(18), u(50), u(32), u(57), u(60), u(44)],
+           fill=TEAL_DEEP, width=max(2, int(u(3))), joint="curve")
 
-    # Note beam (cross-stroke)
-    beam_w = s * 0.06
-    beam_x1 = cx - beam_w / 2
-    beam_x2 = cx + beam_w / 2
-    beam_y = cy - note_head_r * 1.5 + note_head_r * 0.3
-    d.rectangle([beam_x1, beam_y, beam_x2, beam_y + s * 0.015], fill=IRIS)
+    # --- crosshair (upper right) ---
+    cxr, cyr, rr = u(44), u(22), u(10)
+    lw = max(2, int(u(3)))
+    d.ellipse([cxr - rr, cyr - rr, cxr + rr, cyr + rr], outline=AMBER, width=lw)
+    d.line([cxr, u(6), cxr, u(14)], fill=AMBER, width=lw)
+    d.line([cxr, u(30), cxr, u(38)], fill=AMBER, width=lw)
+    d.line([u(28), cyr, u(36), cyr], fill=AMBER, width=lw)
+    d.line([u(52), cyr, u(60), cyr], fill=AMBER, width=lw)
+    pr = u(2.6)
+    d.ellipse([cxr - pr, cyr - pr, cxr + pr, cyr + pr], fill=AMBER)
 
     # --- subtle rim outline ---
     d.rounded_rectangle(
@@ -136,20 +110,16 @@ def draw_mark(size: int) -> Image.Image:
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
-MARK_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wake Up An Animal Guide">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0" stop-color="#f2c94c"/>
-      <stop offset="1" stop-color="#120c26"/>
-    </linearGradient>
-  </defs>
+MARK_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Snipe For Animals Guide">
   <rect width="64" height="64" rx="14" fill="#120c26"/>
-  <path d="M32 5 A27 27 0 0 1 2 32 L2 32 Q 2 32 2 32" fill="none" stroke="#524884" stroke-width="1.2"/>
-  <circle cx="32" cy="32" r="24" fill="#120c26"/>
-  <ellipse cx="32" cy="32" rx="13" ry="18" fill="#f2c94c"/>
-  <ellipse cx="32" cy="44" rx="2" ry="6" fill="#f2c94c"/>
-  <line x1="32" y1="44" x2="32" y2="52" stroke="#f2c94c" stroke-width="2.5"/>
-  <line x1="28" y1="46" x2="36" y2="46" stroke="#f2c94c" stroke-width="2.5"/>
+  <path d="M4 54 L24 40 L38 48 L60 34" stroke="#2fbfa4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 60 L18 50 L32 57 L60 44" stroke="#1d7d6c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="22" r="10" stroke="#f2c94c" stroke-width="3" fill="none"/>
+  <line x1="44" y1="6" x2="44" y2="14" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="44" y1="30" x2="44" y2="38" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="22" x2="36" y2="22" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="52" y1="22" x2="60" y2="22" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="22" r="2.6" fill="#f2c94c"/>
 </svg>
 """
 
@@ -180,8 +150,8 @@ def build_og() -> None:
     bold_small = ImageFont.truetype(FONT_BOLD, 34)
     reg = ImageFont.truetype(FONT_REG, 28)
 
-    d.text((78, 360), "Wake Up An Animal Guide", font=bold, fill=FOAM)
-    d.text((78, 430), "Codes • Passes • Badges • Animals", font=reg, fill=MUTED)
+    d.text((78, 360), "Snipe For Animals Guide", font=bold, fill=FOAM)
+    d.text((78, 430), "Codes • Range • Badges • Animals", font=reg, fill=MUTED)
     d.text((78, 500), f"checked {CHECKED}", font=reg, fill=MUTED)
     d.text((W - 78, 96), "GUIDE", font=bold_small, fill=IRIS, anchor="ra")
     d.line([(78, 560), (W - 78, 560)], fill=RIM, width=2)

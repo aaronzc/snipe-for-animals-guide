@@ -26,34 +26,34 @@ function patchJson(root, rel, fn) {
 
 const cases = [
   {
-    id: "pass-shows-invented-price",
-    mutate: (r) => edit(r, "/game-passes", ">116<", ">888<"),
-    error: /price cell|not in the frozen payload|Robux amount/,
+    id: "pass-row-renamed",
+    mutate: (r) => edit(r, "/game-passes", ">x2 Money<", ">x2 Money Plus<"),
+    error: /pass table inventory|official-facts: .*passes|effect text/,
   },
   {
-    id: "pass-description-rewritten",
-    mutate: (r) => edit(r, "/game-passes", "Gold VIP tag, +20% money", "Gold VIP tag, +50% money"),
-    error: /effect text|not match its own official/,
+    id: "pass-price-swapped-between-rows",
+    mutate: (r) => edit(r, "/game-passes", '<td class="num">149</td>', '<td class="num">99</td>'),
+    error: /price cell|sums to/, 
   },
   {
     id: "badge-share-hand-edited",
-    mutate: (r) => edit(r, "/badges", "0.614", "0.999"),
+    mutate: (r) => edit(r, "/badges", "0.684", "0.999"),
     error: /win-rate cell/,
   },
   {
     id: "badge-count-edited",
-    mutate: (r) => edit(r, "/badges", "3,104,034", "999,999"),
-    error: /badge "First Wake-Up" count|not in the frozen payload/,
+    mutate: (r) => edit(r, "/badges", "4,688,799", "999,999"),
+    error: /badge .* count/,
   },
   {
     id: "code-string-shadowed",
-    mutate: (r) => edit(r, "/codes", "WAKEUP", "WAKEUPLONGER"),
-    error: /!= payload \[WAKEUP, SNOWY\]|reward/,
+    mutate: (r) => edit(r, "/codes", "<code class=\"code-cell\">WINTERISCOMING<\/code>", "<code class=\"code-cell\">WINTERISCOMINGLONGER<\/code>"),
+    error: /!= payload \[WINTERISCOMING|code-cell set|reward/,
   },
   {
     id: "place-id-removed-from-overview",
-    mutate: (r) => edit(r, "/how-to-play", "122281262593872", "000000000000000"),
-    error: /place id 122281262593872 not stated/,
+    mutate: (r) => edit(r, "/how-to-play", "134649509355224", "000000000000000"),
+    error: /place id 134649509355224 not stated/,
   },
   {
     id: "fabricated-endings-framework-in-payload",
@@ -67,8 +67,8 @@ const cases = [
   },
   {
     id: "pass-count-shortened",
-    mutate: (r) => patchJson(r, "src/data/game-passes.json", (d) => { d.passes = d.passes.slice(0, 7); }),
-    error: /expected exactly 8 passes/,
+    mutate: (r) => patchJson(r, "src/data/game-passes.json", (d) => { d.passes = d.passes.slice(0, 1); }),
+    error: /expected exactly 2 passes|pass table inventory/,
   },
 ];
 

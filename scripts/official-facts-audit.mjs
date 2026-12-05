@@ -45,7 +45,7 @@ function builtHtml(outDir, route) {
   return file ? readFileSync(file, "utf8") : null;
 }
 
-export const BADGE_NAMES = ["First Wake-Up", "Legendary Find", "Frozen Kingdom", "Giant Waker", "Zone Collector"];
+export const BADGE_NAMES = ["Rookie Hunter", "Chasing Rainbows", "Lucky Shot", "Collector", "Mystery Solved", "Big Game Hunter", "One in a Million", "Master Hunter"];
 
 /** Payload truth the spec depends on. A drift here is a spec contradiction. */
 export function auditPayloads(cwd = process.cwd()) {
@@ -60,14 +60,14 @@ export function auditPayloads(cwd = process.cwd()) {
   if (existsSync(join(cwd, "src/data/anomalies.json")))
     errors.push("src/data/anomalies.json must not exist on this site (sibling residue)");
 
-  if (String(gameData.id) !== "10775965400") errors.push(`games.json universe id ${gameData.id} != 10775965400`);
-  if (String(gameData.rootPlaceId) !== "122281262593872")
-    errors.push(`games.json place id ${gameData.rootPlaceId} != 122281262593872`);
-  if (String(gameData.creator?.id) !== "159493385") errors.push(`games.json group id ${gameData.creator?.id} != 159493385`);
-  if (gameData.creator?.name !== "FixEyeGames") errors.push(`games.json creator ${gameData.creator?.name} != FixEyeGames`);
+  if (String(gameData.id) !== "10776692342") errors.push(`games.json universe id ${gameData.id} != 10776692342`);
+  if (String(gameData.rootPlaceId) !== "134649509355224")
+    errors.push(`games.json place id ${gameData.rootPlaceId} != 134649509355224`);
+  if (String(gameData.creator?.id) !== "943135088") errors.push(`games.json creator id ${gameData.creator?.id} != 943135088`);
+  if (gameData.creator?.name !== "Marde Studios") errors.push(`games.json creator ${gameData.creator?.name} != Marde Studios`);
 
   if (JSON.stringify(badges.map((b) => b.name)) !== JSON.stringify(BADGE_NAMES))
-    errors.push(`expected exactly the five official badges, found [${badges.map((b) => b.name).join(", ")}]`);
+    errors.push(`expected exactly the eight official badges, found [${badges.map((b) => b.name).join(", ")}]`);
   for (const b of badges) {
     const awarded = b.awardedCount ?? b.awarded_count;
     if (!Number.isSafeInteger(awarded) || awarded <= 0)
@@ -76,7 +76,7 @@ export function auditPayloads(cwd = process.cwd()) {
       errors.push(`badge ${b.name} winRatePercentage must be a number`);
   }
 
-  if (passes.length !== 8) errors.push(`expected exactly 8 passes, found ${passes.length}`);
+  if (passes.length !== 2) errors.push(`expected exactly 2 passes, found ${passes.length}`);
   for (const p of passes) {
     if (typeof p.isForSale !== "boolean") errors.push(`pass ${p.name} isForSale must be boolean`);
     if (typeof p.price_robux !== "number")
@@ -85,17 +85,19 @@ export function auditPayloads(cwd = process.cwd()) {
 
   if (facts.events !== undefined || facts.endings !== undefined)
     errors.push("community-facts.json must not carry fabricated events/endings frameworks");
-  if (facts.zones?.count_official !== 8) errors.push(`zones.count_official ${facts.zones?.count_official} != 8`);
-  if (facts.instruments?.count_official !== "20 (listing description: 'Unlock 20 INSTRUMENTS to boost your LUCK')")
-    errors.push("instruments.count_official drifted from the listing wording");
-  if (!String(facts.animals?.count_official).startsWith("41+"))
-    errors.push(`animals.count_official ${facts.animals?.count_official} must be the 41+ listing wording`);
+  if (facts.areas?.length !== 5) errors.push(`areas.length ${facts.areas?.length} != 5`);
+  if (facts.range_gates?.length !== 5) errors.push(`range_gates.length ${facts.range_gates?.length} != 5`);
+  if (facts.dummy_stands?.length !== 5) errors.push(`dummy_stands.length ${facts.dummy_stands?.length} != 5`);
+  if (facts.guns?.length !== 8) errors.push(`guns.length ${facts.guns?.length} != 8`);
+  if (facts.instruments !== undefined) errors.push("instruments must not exist on this site");
+  if (facts.animals !== undefined) errors.push("the wake-up animals frame must not exist on this site");
 
-  if ((codes.codes || []).length !== 2) errors.push(`expected 2 code rows, found ${(codes.codes || []).length}`);
+  if ((codes.codes || []).length !== 4) errors.push(`expected 4 code rows, found ${(codes.codes || []).length}`);
   const active = (codes.codes || []).filter((c) => c.status === "active").map((c) => c.string);
-  if (JSON.stringify(active) !== JSON.stringify(["WAKEUP", "SNOWY"]))
-    errors.push(`active codes [${active.join(", ")}] != [WAKEUP, SNOWY]`);
-  if ((codes.expired || []).length !== 0) errors.push(`expected 0 expired rows, found ${(codes.expired || []).length}`);
+  if (JSON.stringify(active) !== JSON.stringify(["WINTERISCOMING", "R4NG3"]))
+    errors.push(`active codes [${active.join(", ")}] != [WINTERISCOMING, R4NG3]`);
+  if ((codes.expired || []).length !== 1 || codes.expired[0]?.string !== "CRIMSON")
+    errors.push(`expected exactly one expired row CRIMSON, found ${JSON.stringify((codes.expired || []).map((e) => e.string))}`);
   return errors;
 }
 
@@ -118,10 +120,12 @@ export function auditPassTable(html, passes, labels) {
     if (row.cells[1] !== wantPrice)
       errors.push(`pass row "${pass.name}" price cell "${row.cells[1]}" does not match own source "${wantPrice}"`);
     const wantEffect = norm(pass.displayDescription);
-    if (norm(actualEffect) !== wantEffect && wantEffect !== "")
+    const cellEffect = norm(actualEffect);
+    if (wantEffect === "" ? cellEffect !== "" && cellEffect !== "—" && cellEffect !== "-"
+        : cellEffect !== wantEffect)
       errors.push(`pass row "${pass.name}" effect text does not match its own official description`);
-    if (pass.name === "Winter Pass" && !row.cells[2].includes("26 Nov 2026"))
-      errors.push("Winter Pass row lost its record-created date");
+    if (!row.cells[2].includes("Record created"))
+      errors.push(`pass row "${pass.name}" lost its record-created date`);
   }
   const priceSum = rows.reduce((s, r) => s + (Number(r.cells[1].replace(/,/g, "")) || 0), 0);
   const wantSum = passes.reduce((s, p) => s + p.price_robux, 0);
@@ -190,19 +194,24 @@ export function auditOfficialFactsExport(outDir, cwd = process.cwd()) {
       if (row && c.reward_note && !norm(row.cells[1]).includes(norm(c.reward_note)))
         errors.push(`/codes: row ${c.string} lost its reward caveat`);
     }
-    // Count claim binding: every "two"/"2" copy must match the rendered rows.
+    // Count claim binding: an "N active codes" sentence must match the active rows.
     const mainText = norm(text(nodes(parse(codesPage), (n) => n.nodeName === "main")[0] || {}));
-    if (/\b(?:three|3)\s+(?:working\s+)?codes\b/i.test(mainText) && codes.codes.length === 2)
-      errors.push("/codes: copy claims a different code count than the rows rendered");
+    const NUMWORD = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+    const claim = mainText.match(/\b(one|two|three|four|five|\d)\s+active\s+codes?\b/i);
+    const wantActive = codes.codes.filter((c) => c.status === "active").length;
+    if (claim) {
+      const got = NUMWORD[claim[1].toLowerCase()] ?? Number(claim[1]);
+      if (got !== wantActive) errors.push(`/codes: copy claims ${got} active codes, table renders ${wantActive}`);
+    }
   }
 
   const beginner = page("/how-to-play");
   if (beginner) {
     const main = nodes(parse(beginner), (n) => n.nodeName === "main")[0];
     const prose = norm(text(main || {}));
-    if (!prose.includes("122281262593872")) errors.push("/how-to-play: place id 122281262593872 not stated in main");
-    if (!prose.includes("FixEyeGames")) errors.push("/how-to-play: publisher FixEyeGames not stated in main");
-    for (const route of ["/codes", "/game-passes", "/badges", "/animals", "/zones", "/instruments"]) {
+    if (!prose.includes("134649509355224")) errors.push("/how-to-play: place id 134649509355224 not stated in main");
+    if (!prose.includes("Marde Studios")) errors.push("/how-to-play: publisher Marde Studios not stated in main");
+    for (const route of ["/codes", "/game-passes", "/badges", "/animals", "/range", "/winter-update"]) {
       const doc = parse(beginner);
       const hit = nodes(doc, (n) => n.nodeName === "a" && attr(n, "href") === route).length;
       if (!hit) errors.push(`/how-to-play: no link into task page ${route}`);
@@ -212,16 +221,20 @@ export function auditOfficialFactsExport(outDir, cwd = process.cwd()) {
   const animalsPage = page("/animals");
   if (animalsPage) {
     const main = norm(text(nodes(parse(animalsPage), (n) => n.nodeName === "main")[0] || {}));
-    if (!main.includes("41+")) errors.push("/animals: the 41+ official wording is not stated");
-    if (!facts.animals || !facts.animals.named.every((a) => main.includes(a.name)))
-      errors.push("/animals: not every named animal row is rendered");
+    for (const word of ["Rainbow", "Mystery", "Colossal", "1 in 25,000", "1 in 1,000,000"]) {
+      if (!main.includes(word)) errors.push(`/animals: official rarity wording "${word}" is not stated`);
+    }
   }
 
-  const zonesPage = page("/zones");
-  if (zonesPage) {
-    const main = norm(text(nodes(parse(zonesPage), (n) => n.nodeName === "main")[0] || {}));
-    if (!/eight|8 zones/i.test(main)) errors.push("/zones: the eight-zone official count is not stated");
-    if (!main.includes("Frozen Kingdom")) errors.push("/zones: Frozen Kingdom zone 5 is not stated");
+  const rangePage = page("/range");
+  if (rangePage) {
+    const main = norm(text(nodes(parse(rangePage), (n) => n.nodeName === "main")[0] || {}));
+    for (const gate of ["750", "3,000", "15,000", "50,000", "200,000"]) {
+      if (!main.includes(gate)) errors.push(`/range: reported gate ${gate} is not stated`);
+    }
+    for (const area of ["Savanna", "Jungle", "Desert", "Snow", "Swamp"]) {
+      if (!main.includes(area)) errors.push(`/range: area ${area} is not stated`);
+    }
   }
 
   return { errors };

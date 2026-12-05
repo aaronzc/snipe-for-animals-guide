@@ -1,4 +1,4 @@
-// Static build audit for Wake Up An Animal Guide.
+// Static build audit for Snipe For Animals Guide.
 // Run after `npm run build`:  npm run smoke
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -29,19 +29,17 @@ const out = join(process.cwd(), "out");
 // One origin definition: src/lib/site.ts, read through scripts/site-origin.mjs.
 const ORIGIN = siteOrigin();
 
-const EXPECTED_PRIMARY_HREFS = [
-  "/",
-  "/codes",
-  "/game-passes",
-  "/badges",
-  "/how-to-play",
-  "/animals",
-  "/zones",
-  "/instruments",
-];
-const EXPECTED_WEDGE_HREFS = ["/codes", "/game-passes", "/badges"];
+// Derived from src/lib/routes.ts — the single route table. Never a literal.
+const ROUTES_SRC = readFileSync(join(process.cwd(), "src/lib/routes.ts"), "utf8");
+const PRIMARY_ORDER = [...ROUTES_SRC.matchAll(/\{\s*path:\s*"([^"]+)",\s*label:[^,]+,\s*nav:\s*"primary"/g)].map((m) => m[1]);
+const EXPECTED_PRIMARY_HREFS = PRIMARY_ORDER;
+const TASK_PATHS_SRC = (ROUTES_SRC.match(/TASK_PATHS\s*=\s*\[([^\]]+)\]/) || [, ""])[1];
+const TASK_LINKS_FROM_OVERVIEW = [...TASK_PATHS_SRC.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+const EXPECTED_WEDGE_HREFS = (() => {
+  const w = ROUTES_SRC.match(/WEDGE_HREFS\s*=\s*\[([^\]]+)\]/);
+  return w ? [...w[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [];
+})();
 const EXPECTED_MORE_HREFS = [];
-const TASK_LINKS_FROM_OVERVIEW = ["/codes", "/game-passes", "/badges", "/animals", "/zones", "/instruments"];
 
 // The expected inventory is docs/locales.contract.json (base_paths x locales).
 // ROUTES keeps its old meaning — the English routes, which carry every English
@@ -65,8 +63,7 @@ const WORD_FLOORS = {
   "/badges": 450,
   "/how-to-play": 350,
   "/animals": 450,
-  "/zones": 350,
-  "/instruments": 350,
+  "/range": 450,
   "/about": 300,
   "/privacy": 300,
   "/contact": 300,
@@ -76,40 +73,40 @@ const WORD_FLOORS = {
 
 const TITLE_H1 = {
   "/": {
-    title: "Wake Up An Animal on Roblox — Codes, Passes, Badges & Animals",
-    h1: "Wake Up An Animal Guide",
+    title: "Snipe For Animals on Roblox — Codes, Range, Badges & Animals",
+    h1: "Snipe For Animals Guide",
   },
   "/codes": {
-    title: "Wake Up An Animal Codes (December 2026)",
-    h1: "Wake Up An Animal Codes",
+    title: "Snipe For Animals Codes (December 2026)",
+    h1: "Snipe For Animals Codes",
   },
   "/game-passes": {
-    title: "Wake Up An Animal Game Passes: Prices and What to Buy First",
-    h1: "Wake Up An Animal Game Passes",
+    title: "Snipe For Animals Game Passes: x2 Range and x2 Money Prices",
+    h1: "Snipe For Animals Game Passes",
   },
   "/badges": {
-    title: "Wake Up An Animal Badges: Award Counts and Win Rates",
-    h1: "Wake Up An Animal Badges",
+    title: "Snipe For Animals Badges: Award Counts and Win Rates",
+    h1: "Snipe For Animals Badges",
   },
   "/how-to-play": {
-    title: "How to Play Wake Up An Animal: Loop, Controls and Systems",
-    h1: "How to Play Wake Up An Animal",
+    title: "How to Play Snipe For Animals: Loop, Controls and Pen Income",
+    h1: "How to Play Snipe For Animals",
   },
   "/animals": {
-    title: "Wake Up An Animal Animals: Rarities and the Collection",
-    h1: "Wake Up An Animal Animals",
+    title: "Snipe For Animals Animals: Rarities, Mutations and the Index",
+    h1: "Snipe For Animals Animals",
   },
-  "/zones": {
-    title: "Wake Up An Animal Zones: All Eight in Order",
-    h1: "Wake Up An Animal Zones",
+  "/range": {
+    title: "Snipe For Animals Range: Dummy Stands and Area Gates",
+    h1: "Snipe For Animals Range",
   },
-  "/instruments": {
-    title: "Wake Up An Animal Instruments: Luck and the Music Shop",
-    h1: "Wake Up An Animal Instruments",
+  "/winter-update": {
+    title: "Snipe For Animals Winter Update: What Changed",
+    h1: "Snipe For Animals Winter Update",
   },
-  "/about": { title: "About This Guide — Wake Up An Animal", h1: "About This Guide" },
-  "/privacy": { title: "Privacy Policy — Wake Up An Animal Guide", h1: "Privacy Policy" },
-  "/contact": { title: "Contact and In-Game Help — Wake Up An Animal Guide", h1: "Contact and In-Game Help" },
+  "/about": { title: "About This Guide — Snipe For Animals", h1: "About This Guide" },
+  "/privacy": { title: "Privacy Policy — Snipe For Animals Guide", h1: "Privacy Policy" },
+  "/contact": { title: "Contact and In-Game Help — Snipe For Animals Guide", h1: "Contact and In-Game Help" },
 };
 
 const passesPayload = JSON.parse(
@@ -378,7 +375,7 @@ for (const [route, floor] of Object.entries(WORD_FLOORS)) {
   const html = readFileSync(routeHtmlPath("/badges"), "utf8");
   const table = html.match(/<section[^>]*id="records"[\s\S]*?<\/section>/)?.[0] ?? "";
   const rows = [...table.matchAll(/<tr[\s\S]*?<\/tr>/g)].filter((m) => !/<th scope="col"/.test(m[0]));
-  if (badgeRows.length !== 5) fail(`badges.json must carry the five official badges, found ${badgeRows.length}`);
+  if (badgeRows.length !== 8) fail(`badges.json must carry the eight official badges, found ${badgeRows.length}`);
   else if (rows.length !== badgeRows.length) fail(`/badges record table renders ${rows.length} rows, want ${badgeRows.length}`);
   else ok(`/badges record table renders ${rows.length} official badge rows`);
   for (const route of ROUTES.filter((r) => r !== "/badges")) {
@@ -404,8 +401,8 @@ for (const [route, floor] of Object.entries(WORD_FLOORS)) {
   for (const name of PASS_NAMES) {
     if (!text.includes(name)) fail(`/game-passes missing pass record "${name}"`);
   }
-  if (passesPayload.passes.length !== 8 || passesPayload.passes.some((p) => typeof p.price_robux !== "number")) {
-    fail("the pass payload is not the eight priced rows the spec pins — stop and report");
+  if (passesPayload.passes.length !== 2 || passesPayload.passes.some((p) => typeof p.price_robux !== "number")) {
+    fail("the pass payload is not the two priced rows the spec pins — stop and report");
   }
   const robuxShown = [...text.matchAll(/(\d[\d,]*)\s*(?:R\$|Robux\b)/gi)].map((m) => Number(m[1].replace(/,/g, "")));
   for (const p of passesPayload.passes) {

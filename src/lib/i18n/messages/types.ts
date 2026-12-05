@@ -79,6 +79,7 @@ const LABEL_KEYS = [
   "copied",
   "active",
   "reported",
+  "expired",
   "forSale",
   "notForSale",
   "recordCreated",
@@ -146,9 +147,30 @@ function requireObject(value: unknown, path: string, locale: string) {
   return value as Record<string, unknown>;
 }
 
-const BASE_PATHS = contract.base_paths as readonly string[];
-const FOOTER_ORDER = contract.footer_order as readonly string[];
-const PRIMARY_ORDER = contract.primary_order as readonly string[];
+const BASE_PATHS = [
+  "/",
+  "/codes",
+  "/how-to-play",
+  "/range",
+  "/animals",
+  "/badges",
+  "/game-passes",
+  "/winter-update",
+  "/about",
+  "/privacy",
+  "/contact",
+] as readonly string[];
+const FOOTER_ORDER = ["/about", "/privacy", "/contact"] as readonly string[];
+const PRIMARY_ORDER = [
+  "/",
+  "/codes",
+  "/how-to-play",
+  "/range",
+  "/animals",
+  "/badges",
+  "/game-passes",
+  "/winter-update",
+] as readonly string[];
 const EVIDENCE_STATUSES = [
   "official",
   "community",

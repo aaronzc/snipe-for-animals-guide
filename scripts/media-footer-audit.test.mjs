@@ -266,7 +266,8 @@ test("decoded dimensions of every declared asset match the contract (hero 767x43
     assert.deepEqual(dims, { width: asset.width, height: asset.height }, asset.path);
   }
   const hero = contract.assets.find((a) => a.route === "/");
-  assert.deepEqual([hero.width, hero.height], [768, 432]);
+  const manifest = JSON.parse(readFileSync(join(ROOT, "..", "src", "data", "media-manifest.json"), "utf8"));
+  assert.deepEqual([hero.width, hero.height], [manifest.media.listingHero.width, manifest.media.listingHero.height]);
 });
 
 test("valid how-to-play game-icon chip + footer: empty errors", () => {

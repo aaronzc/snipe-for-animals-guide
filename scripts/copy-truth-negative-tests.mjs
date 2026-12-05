@@ -204,7 +204,7 @@ const cases = [
     mutate(dir) {
       const p = routeFile(dir, "/game-passes");
       const html = readFileSync(p, "utf8");
-      const pass = { name: "VIP", price: 49 }; // VIP costs 299; the cheapest priced pass is x2 Cash at 78
+      const pass = { name: "x2 Range", price: 99 }; // x2 Range costs 149; the cheapest priced pass is x2 Money at 99
       const mutated = html.replace(
         "</main>",
         `<p>${pass.name} is the cheapest pass at ${pass.price} R$.</p></main>`,

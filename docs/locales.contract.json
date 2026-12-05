@@ -10,8 +10,8 @@
     "/badges",
     "/how-to-play",
     "/animals",
-    "/zones",
-    "/instruments",
+    "/range",
+    "/winter-update",
     "/about",
     "/privacy",
     "/contact"
@@ -19,12 +19,12 @@
   "primary_order": [
     "/",
     "/codes",
-    "/game-passes",
-    "/badges",
     "/how-to-play",
+    "/range",
     "/animals",
-    "/zones",
-    "/instruments"
+    "/badges",
+    "/game-passes",
+    "/winter-update"
   ],
   "footer_order": ["/about", "/privacy", "/contact"],
   "policy_paths": ["/about", "/privacy", "/contact"],

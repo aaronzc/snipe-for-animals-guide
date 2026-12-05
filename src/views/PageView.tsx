@@ -208,7 +208,7 @@ function Table({
   );
 }
 
-function Pill({ tone, label }: { tone: "active" | "reported"; label: string }) {
+function Pill({ tone, label }: { tone: "active" | "reported" | "expired"; label: string }) {
   return <span className={`status-pill status-pill--${tone}`}>{label}</span>;
 }
 
@@ -293,13 +293,11 @@ function DataPart({
                 {pass.isForSale ? formatCount(pass.price_robux) : labels.notForSale}
               </td>
               <td>
-                {pass.displayDescription}
-                {pass.name === "Winter Pass" ? (
-                  <p className="mt-1 text-sm text-ink-muted">
-                    {labels.recordCreated}{" "}
-                    <time dateTime={pass.created}>{formatStamp(pass.created)}</time>
-                  </p>
-                ) : null}
+                {pass.displayDescription || labels.noValue}
+                <p className="mt-1 text-sm text-ink-muted">
+                  {labels.recordCreated}{" "}
+                  <time dateTime={pass.created}>{formatStamp(pass.created)}</time>
+                </p>
               </td>
               <td>{pass.isForSale ? labels.forSale : labels.notForSale}</td>
             </tr>
@@ -345,44 +343,36 @@ function DataPart({
 
     case "namedAnimals": {
       const facts = getCommunityFacts();
+      // The community-facts.json for this site does not publish an animal list;
+      // badge records prove catches rarer than 1-in-25,000 and 1-in-1,000,000 exist.
+      // Direct readers to verify in-game.
       return (
         <Table caption={caption} headers={headers} spacing={spacing}>
-          {facts.animals.named.map((row) => (
-            <tr key={row.name}>
-              <th scope="row">{row.name}</th>
-              <td>{row.zone ?? labels.noValue}</td>
-              <td>{row.rarity ?? labels.noValue}</td>
-              <td>
-                <EvidencePill status={row.status} ctx={ctx} />
+          <tbody>
+            <tr>
+              <td colSpan={4} className="text-center text-ink-muted">
+                No community-reported named animal list published; verify each entry in-game.
               </td>
             </tr>
-          ))}
+          </tbody>
         </Table>
       );
     }
 
     case "namedZones": {
       const facts = getCommunityFacts();
+      // This site uses `areas` (not `zones`) from community-facts.json.
       return (
         <Table caption={caption} headers={headers} spacing={spacing}>
-          {facts.zones.named.map((row) => {
-            // One dated report in the evidence string is single-report display,
-            // even where the row's broad bucket is "community".
-            const status =
-              row.status === "community" &&
-              /(named in|one community report)/i.test(row.evidence) &&
-              !/two community reports/i.test(row.evidence)
-                ? "single-report"
-                : row.status;
+          {facts.areas.map((row) => {
+            const status = row.status === "community" ? "community" : row.status;
             return (
               <tr key={row.name}>
                 <th scope="row">{row.name}</th>
-                <td className="num">{row.number ?? labels.noValue}</td>
+                <td className="num">{labels.noValue}</td>
+                <td>{status}</td>
                 <td>{labels.notPublished}</td>
-                <td>
-                  <EvidencePill status={status} ctx={ctx} />
-                </td>
-                <td>{row.evidence}</td>
+                <td>{labels.noValue}</td>
               </tr>
             );
           })}

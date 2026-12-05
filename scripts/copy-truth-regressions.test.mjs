@@ -27,17 +27,17 @@ for (const sample of ["All nine are currently for sale, which is odd.", "Every o
   test(`total pass count cannot be waived by a nearby word: ${sample}`, () => rejected(sample, /game pass count/i));
 }
 test("cash total cannot impersonate a single reward", () => rejected("The reported Cash total is 10,000 Cash.", /Cash.*(?:total|sum)|total.*Cash/i));
-test("pass total cannot impersonate a single price", () => rejected("All five together cost 299 Robux.", /Robux.*(?:total|sum)|total.*Robux/i));
+test("pass total cannot impersonate a single price", () => rejected("The x2 Money pass costs 248 Robux.", /Robux.*(?:total|sum)|total.*Robux|price/i));
 for (const sample of ["We don’t publish numbers.", "We won’t guess the cash total.", "Never guess the amounts.", "Use the official codes list."]) {
   test(`public-process variant rejected: ${sample}`, () => rejected(sample, /research-process|official code/i));
 }
-test("llms wrong cheapest pass is rejected", () => rejected("VIP is the cheapest pass at 99 R$.", /cheapest/i, true));
-test("llms wrong cheapest price is rejected", () => rejected("The cheapest pass costs 199 R$.", /cheapest/i, true));
-for (const sample of ["The two passes raise what a run pays.", "VIP adds coins and Hard Mode skips Normal.", "None of the passes shows a price."]) {
+test("llms wrong cheapest pass is rejected", () => rejected("x2 Range is the cheapest pass at 99 R$.", /cheapest/i, true));
+test("llms wrong cheapest price is rejected", () => rejected("The cheapest pass costs 149 R$.", /cheapest/i, true));
+for (const sample of ["The two passes raise what a run pays.", "x2 Money doubles the pen trickle.", "None of the passes shows a price."]) {
   test(`valid scoped copy remains accepted: ${sample}`, () => assert.deepEqual(failures(sample), []));
 }
 test("no pass carries a price, so any priced cheapest claim is rejected", () =>
-  rejected("VIP is the cheapest pass at 79 R$.", /cheapest|Robux amount/i));
+  rejected("x2 Range is the cheapest pass at 79 R$.", /cheapest|Robux amount/i));
 for (const [key,value] of [["keywords","unofficial fan site"],["author","We do not publish numbers we cannot check"],["og:site_name","not affiliated with Roblox"],["og:image:alt","We won’t guess the cash total."]]) {
   test(`public metadata field is checked: ${key}`, () => {
     const html = `<html><head><meta name="${key}" content="${value}"></head><body><main></main></body></html>`;

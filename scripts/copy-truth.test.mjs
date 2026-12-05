@@ -18,15 +18,15 @@ const passes = JSON.parse(
 const codes = JSON.parse(readFileSync(join(ROOT, "src/data/codes.json"), "utf8"));
 const truth = buildPayloadTruth(codes, passes);
 
-test("payload truth: eight priced pass records, x2 Cash is the cheapest", () => {
+test("payload truth: two priced pass records, x2 Money is the cheapest", () => {
   assert.equal(truth.passCount, passes.passes.length);
-  assert.equal(truth.passCount, 8);
+  assert.equal(truth.passCount, 2);
   const purchasable = passes.passes.filter(
     (p) => p.isForSale && typeof p.price_robux === "number",
   );
-  assert.equal(purchasable.length, 8);
-  assert.equal(truth.cheapestPass, "x2 Cash");
-  assert.equal(truth.cheapestPrice, 78);
+  assert.equal(purchasable.length, 2);
+  assert.equal(truth.cheapestPass, "x2 Money");
+  assert.equal(truth.cheapestPrice, 99);
   const expected = passes.passes.map((p) => p.price_robux);
   const total = expected.reduce((a, b) => a + b, 0);
   assert.deepEqual([...truth.robuxAmounts].sort((a, b) => a - b), [...expected, total].sort((a, b) => a - b));

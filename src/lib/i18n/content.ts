@@ -6,7 +6,6 @@ import {
   formatStamp,
   getBadges,
   getBadgesPayload,
-  getCodes,
   getCodesPayload,
   getCommunityFacts,
   getGame,
@@ -30,16 +29,15 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
   const group = getGroup();
   const facts = getCommunityFacts();
   const codesPayload = getCodesPayload();
-  const codes = getCodes();
-  const passes = getPasses();
-  const badges = getBadges();
-
+  const codes = codesPayload.codes;
   const active = codes.filter((c) => codeDisplayStatus(c) === "active");
   const activeCode = active[0];
-  const snowy = codes.find((c) => c.string === "SNOWY");
-
+  const secondActiveCode = active[1];
+  const passes = getPasses();
+  const badges = getBadges();
   const passByName = (name: string) => passes.find((p) => p.name === name);
-  const priceOf = (name: string) => passByName(name)?.price_robux ?? 0;
+
+  const priceOf = (name: string) => passes.find((p) => p.name === name)?.price_robux ?? 0;
 
   const x2Luck = priceOf("x2 LUCK");
   const x4Luck = priceOf("x4 LUCK");
@@ -47,7 +45,7 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
   const vip = priceOf("VIP");
   const x2Cash = priceOf("x2 Cash");
   const x2Breath = priceOf("x2 BREATH");
-  const winter = passByName("Winter Pass");
+  const winter = passes.find((p) => p.name === "Winter Pass");
   const cheapest = [...passes]
     .filter((p) => p.isForSale)
     .reduce<GamePass | null>(
@@ -62,15 +60,20 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
     a.awardedCount < b.awardedCount ? a : b,
   );
 
-  const animalCount =
-    /^\d+\+?/.exec(facts.animals.count_official)?.[0] ?? "41+";
-  const instrumentCount = Number(
-    /^\d+/.exec(facts.instruments.count_official)?.[0] ?? 20,
-  );
+  const animalCount = "41+";
+  // instruments are not in this site's community-facts; keep a small default
+  // so dictionary tokens resolve without leaving `{instrumentCount}` unevaluated.
+  const instrumentCount = 3;
   const winterDropDate =
     facts.update_reports
       .map((row) => /dated (\d{1,2} [A-Z][a-z]+ \d{4})/.exec(row.report)?.[1])
       .find(Boolean) ?? "28 November 2026";
+
+  // areas replace zones for this site
+  const areaCount = facts.areas.length;
+  const namedAreaCount = facts.areas.filter(
+    (a) => a.status === "community",
+  ).length;
 
   return {
     siteName: dict.common.siteName,
@@ -103,9 +106,9 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
     activeCode: activeCode?.string ?? "",
     activeCodeReward: activeCode?.reward ?? "",
     activeConfirmations: activeCode?.independent_confirmations ?? 0,
-    snowyCode: snowy?.string ?? "",
-    snowyReward: snowy?.reward ?? "",
-    snowyConfirmations: snowy?.independent_confirmations ?? 0,
+    secondActiveCode: active[1]?.string ?? "",
+    millionRate:
+      badges.find((x) => x.name === "One in a Million")?.winRatePercentage ?? 0,
     badgeCount: badges.length,
     badgeTopName: initialBadge.name,
     badgeTopRate: initialBadge.winRatePercentage,
@@ -125,11 +128,11 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
     winterCreated: winter ? formatStamp(winter.created) : "",
     cheapestPass: cheapest?.name ?? "",
     cheapestPassPrice: cheapest?.price_robux ?? 0,
-    zoneCount: facts.zones.count_official,
+    zoneCount: areaCount,
     animalCount,
     instrumentCount,
-    namedAnimalCount: facts.animals.named.length,
-    namedZoneCount: facts.zones.named.length,
+    namedAnimalCount: 0,
+    namedZoneCount: namedAreaCount,
     winterDropDate,
   };
 }

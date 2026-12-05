@@ -2,12 +2,12 @@
   "routes": [
     "/",
     "/codes",
-    "/game-passes",
-    "/badges",
     "/how-to-play",
+    "/range",
     "/animals",
-    "/zones",
-    "/instruments",
+    "/badges",
+    "/game-passes",
+    "/winter-update",
     "/about",
     "/privacy",
     "/contact"
@@ -19,83 +19,116 @@
   ],
   "assets": [
     {
-      "id": "listing-hero",
-      "kind": "listing_preview",
-      "path": "/media/listing-hero.png",
-      "route": "/",
-      "width": 768,
-      "height": 432,
-      "sha256": "47366844fdac0e74afe63a23addb9b0aa3201f44443ff63d91e517d331f4e5f6",
-      "alt": "Promotional art from the official Wake Up An Animal Roblox listing",
-      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
-      "caption": "Promotional art from the official Roblox listing — listing art, not a gameplay screenshot."
-    },
-    {
       "id": "game-icon",
       "kind": "entity_chip",
       "path": "/media/game-icon.png",
       "route": "/how-to-play",
       "width": 512,
       "height": 512,
-      "sha256": "19e593f3499bbb0cb68b520db568afc268fa7b63a7d73f6b7a1b69b65f327365",
-      "alt": "Wake Up An Animal game icon from the official Roblox listing",
-      "rights_basis": "Public official Roblox listing icon; small entity identification chip.",
-      "caption": "The game icon from the official Roblox listing."
+      "sha256": "2884985dadb9240e0a949d05852c685249040b357f2b861398a1f2fb9e3f152c",
+      "alt": "Snipe For Animals game icon from the official Roblox listing",
+      "rights_basis": "Official Roblox listing icon for universe 10776692342, stored locally under the portfolio's lawful-use basis.",
+      "caption": "The official game icon from the Roblox listing for {gameName}."
     },
     {
-      "id": "badge-2796848926703051",
+      "id": "listing-hero",
+      "kind": "listing_preview",
+      "path": "/media/listing-hero.png",
+      "route": "/",
+      "width": 767,
+      "height": 432,
+      "sha256": "580290ba0d478bc4417f0ffa04090406c670104f1ec97fd4c2409e9c5078cff1",
+      "alt": "Promotional art from the official Snipe For Animals Roblox listing",
+      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
+      "caption": "Promotional art from the official Roblox listing for {gameName} — listing art, not a gameplay screenshot."
+    },
+    {
+      "id": "badge-425837391874052",
       "kind": "badge_icon",
-      "path": "/media/badge-2796848926703051.png",
+      "path": "/media/badge-425837391874052.png",
       "route": "/badges",
       "width": 150,
       "height": 150,
-      "sha256": "d4531ceee51ae3b33154036d96ede12bb6065c70ec88e3da10d210061149da9f",
-      "alt": "First Wake-Up",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "sha256": "24d2ec598abfda8a433de559b86d1b883e3262f4ce68417e53a01ad67065c95e",
+      "alt": "Rookie Hunter",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
     },
     {
-      "id": "badge-1780437086072117",
+      "id": "badge-2499257498155134",
       "kind": "badge_icon",
-      "path": "/media/badge-1780437086072117.png",
+      "path": "/media/badge-2499257498155134.png",
       "route": "/badges",
       "width": 150,
       "height": 150,
-      "sha256": "c7e85dedbcc029bd7e65acc81820a488454e3fe4d7a57d9734d5022d200b3357",
-      "alt": "Legendary Find",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "sha256": "e9d34dc6b8c3af8147bbb2645160204f03ae21a5e1962db33738616bbed96cae",
+      "alt": "Chasing Rainbows",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
     },
     {
-      "id": "badge-3077309857073428",
+      "id": "badge-4458845893516181",
       "kind": "badge_icon",
-      "path": "/media/badge-3077309857073428.png",
+      "path": "/media/badge-4458845893516181.png",
       "route": "/badges",
       "width": 150,
       "height": 150,
-      "sha256": "bcda695476483103c1565861a3737129fb010c46f80657e0f5c7c97edad3924b",
-      "alt": "Frozen Kingdom",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "sha256": "6b6dad31dfcaa50ed06c77f555c4d80b5d669ec24b4c3c107d7f8487ab7a0d20",
+      "alt": "Lucky Shot",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
     },
     {
-      "id": "badge-4197351554663319",
+      "id": "badge-2484816420984930",
       "kind": "badge_icon",
-      "path": "/media/badge-4197351554663319.png",
+      "path": "/media/badge-2484816420984930.png",
       "route": "/badges",
       "width": 150,
       "height": 150,
-      "sha256": "822aa96cd1e645fcc96f0fd77f46f94aa753fdc1a71d5f8f47caa3fd6ec87d1c",
-      "alt": "Giant Waker",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "sha256": "018c607e7f484bb9e8e9d1f953d8a4023e18a8ee4f5473ed3fc453a16acb4c5c",
+      "alt": "Collector",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
     },
     {
-      "id": "badge-118719707111572",
+      "id": "badge-1668005515947114",
       "kind": "badge_icon",
-      "path": "/media/badge-118719707111572.png",
+      "path": "/media/badge-1668005515947114.png",
       "route": "/badges",
       "width": 150,
       "height": 150,
-      "sha256": "c5d53b0a847bf8a746542f2185d54814275ec7d2b0874b90ec541f4eb1ee23f0",
-      "alt": "Zone Collector",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "sha256": "da184e261e2f6e8aef43ffe78c140f00b09d198bee1bf143664a4598edf4328e",
+      "alt": "Mystery Solved",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-4111552837446335",
+      "kind": "badge_icon",
+      "path": "/media/badge-4111552837446335.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "3724c8eebc5fd6c2985e83cf9310efd2593554867afcc3c5abf4d76961378a4f",
+      "alt": "Big Game Hunter",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-2243048835895296",
+      "kind": "badge_icon",
+      "path": "/media/badge-2243048835895296.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "e26b587dfea2028cb0ddbce3269208501f051b1cb8823ee8258a1000b266b545",
+      "alt": "One in a Million",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-4460329615835675",
+      "kind": "badge_icon",
+      "path": "/media/badge-4460329615835675.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "37ef8b34b3e49cd38bad7019f24a85cb62f66cf45c18afadae509b3c704eb677",
+      "alt": "Master Hunter",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
     }
   ],
   "declared_none": {
@@ -103,8 +136,8 @@
     "videos": "No YouTube embed is rendered in this release."
   },
   "footer": {
-    "identity": "Wake Up An Animal Guide",
-    "tagline": "Independent fan guide for the Roblox game by FixEyeGames.",
+    "identity": "Snipe For Animals Guide",
+    "tagline": "Independent fan guide for the Roblox game by Marde Studios.",
     "guides": {
       "aria": "Footer guides",
       "links": [
@@ -113,28 +146,28 @@
           "label": "Codes"
         },
         {
-          "href": "/game-passes",
-          "label": "Game Passes"
-        },
-        {
-          "href": "/badges",
-          "label": "Badges"
-        },
-        {
           "href": "/how-to-play",
           "label": "How to Play"
+        },
+        {
+          "href": "/range",
+          "label": "Range & Dummies"
         },
         {
           "href": "/animals",
           "label": "Animals"
         },
         {
-          "href": "/zones",
-          "label": "Zones"
+          "href": "/badges",
+          "label": "Badges"
         },
         {
-          "href": "/instruments",
-          "label": "Instruments"
+          "href": "/game-passes",
+          "label": "Game Passes"
+        },
+        {
+          "href": "/winter-update",
+          "label": "Winter Update"
         }
       ]
     },
@@ -142,12 +175,12 @@
       "aria": "Footer official",
       "links": [
         {
-          "href": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
+          "href": "https://www.roblox.com/games/134649509355224/Snipe-For-Animals",
           "label": "Official game page"
         },
         {
-          "href": "https://www.roblox.com/groups/159493385",
-          "label": "FixEyeGames group"
+          "href": "https://www.roblox.com/groups/943135088",
+          "label": "Marde Studios group"
         }
       ]
     },
@@ -168,6 +201,6 @@
         }
       ]
     },
-    "copyright": "Wake Up An Animal Guide"
+    "copyright": "Snipe For Animals Guide"
   }
 }

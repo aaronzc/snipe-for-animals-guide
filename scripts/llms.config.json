@@ -1,50 +1,44 @@
 {
-  "siteName": "Wake Up An Animal Guide",
+  "siteName": "Snipe For Animals Guide",
   "summary": [
-    "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase."
+    "A player guide to Snipe For Animals on Roblox: working codes, the Range gates for every area, all eight badges with official award counts, and the gun and dummy ladders."
   ],
   "entries": [
     {
       "section": "Codes",
       "path": "/codes",
       "title": "Working codes",
-      "blurb": "Two active codes: WAKEUP and SNOWY"
+      "blurb": "Two active codes: WINTERISCOMING and R4NG3"
     },
     {
       "section": "Game Passes",
       "path": "/game-passes",
-      "title": "Eight game passes",
-      "blurb": "All eight passes with live Robux prices and descriptions"
+      "title": "Two game passes",
+      "blurb": "x2 Range at R$149 and x2 Money at R$99"
     },
     {
       "section": "Badges",
       "path": "/badges",
-      "title": "Five official badges",
+      "title": "Eight official badges",
       "blurb": "Badge award counts and lifetime win rates"
+    },
+    {
+      "section": "Range",
+      "path": "/range",
+      "title": "Range gates and ladders",
+      "blurb": "Reported gates 750 to 200,000 with dummy and gun tiers"
     },
     {
       "section": "Animals",
       "path": "/animals",
-      "title": "41+ animals",
-      "blurb": "Named animals across 8 zones with rarities"
-    },
-    {
-      "section": "Zones",
-      "path": "/zones",
-      "title": "Eight zones",
-      "blurb": "All eight zones in progression order"
-    },
-    {
-      "section": "Instruments",
-      "path": "/instruments",
-      "title": "20 instruments",
-      "blurb": "Luck-boosting instruments for animal wakes"
+      "title": "Animals and the Index",
+      "blurb": "Catches, eggs, sizes and mutations"
     },
     {
       "section": "Overview",
       "path": "/how-to-play",
       "title": "How to play",
-      "blurb": "The loop, controls, rarities and offline cash in order"
+      "blurb": "The loop, controls, gates and systems in order"
     },
     {
       "section": "About",
@@ -63,12 +57,18 @@
       "path": "/contact",
       "title": "Contact",
       "blurb": "Where guide feedback and game help go"
+    },
+    {
+      "section": "Winter Update",
+      "path": "/winter-update",
+      "title": "Winter update notes",
+      "blurb": "The 5 December seasonal drop, dated official vs reported"
     }
   ],
   "officialSources": [
     {
       "label": "Official game page",
-      "url": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal"
+      "url": "https://www.roblox.com/games/134649509355224/Snipe-For-Animals"
     }
   ]
 }

@@ -5,15 +5,15 @@ import { auditNavigation } from "./nav-audit.mjs";
 const PRIMARY = [
   "/",
   "/codes",
-  "/game-passes",
-  "/badges",
   "/how-to-play",
+  "/range",
   "/animals",
-  "/zones",
-  "/instruments",
+  "/badges",
+  "/game-passes",
+  "/winter-update",
 ];
 const MORE = [];
-const WEDGE = ["/codes", "/game-passes", "/badges"];
+const WEDGE = ["/codes", "/how-to-play", "/range"];
 const OPTS = {
   expectedPrimaryHrefs: PRIMARY,
   expectedMoreHrefs: MORE,
@@ -27,8 +27,7 @@ const LABELS = [
   "Badges",
   "How to Play",
   "Animals",
-  "Zones",
-  "Instruments",
+  "Range & Dummies",
 ];
 
 function primaryAnchors(hrefs = PRIMARY, labels = LABELS, hrefAttr = (h) => `href="${h}"`) {
@@ -347,8 +346,8 @@ test("shipped continuous three-wedge prefix passes", () => {
   assert.deepEqual(r.primaryLinks.map((l) => l.href).slice(0, 4), [
     "/",
     "/codes",
-    "/game-passes",
-    "/badges",
+    "/how-to-play",
+    "/range",
   ]);
 });
 

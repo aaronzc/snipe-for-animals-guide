@@ -1,5 +1,5 @@
 /**
- * Offline cases for the Wake Up An Animal code publication audit.
+ * Offline cases for the Snipe For Animals code publication audit.
  */
 import { readFileSync, writeFileSync, existsSync, cpSync, rmSync, mkdirSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
@@ -68,8 +68,8 @@ const cases = [
   },
   {
     id: "active-row-demoted-to-reported",
-    mutate: (dir) => setStatusCell(dir, "WAKEUP", "Reported"),
-    pattern: /code WAKEUP: status "Reported" must read Active/,
+    mutate: (dir) => setStatusCell(dir, "WINTERISCOMING", "Reported"),
+    pattern: /code WINTERISCOMING: status "Reported" must read Active/,
   },
   {
     id: "reward-edited",
@@ -77,18 +77,18 @@ const cases = [
       const file = routeFile(dir);
       const html = readFileSync(file, "utf8");
       const before = html;
-      const after = html.replace("1,000 Cash + 192 Breath", "9,999 Cash");
+      const after = html.replace("2x Money for 5 minutes", "9,999 Cash");
       assert.notEqual(after, before, "reward text not found in the codes table");
       writeFileSync(file, after);
     },
-    pattern: /reward ".*9,999 Cash.*"|row WAKEUP reward/,
+    pattern: /reward ".*9,999 Cash.*"|row WINTERISCOMING reward/,
   },
   {
     id: "row-removed",
     mutate: (dir) => {
       const file = routeFile(dir);
       const html = readFileSync(file, "utf8");
-      const after = html.replace(/<tr>(?:(?!<\/tr>)[\s\S])*SNOWY<\/code>[\s\S]*?<\/tr>/, "");
+      const after = html.replace(/<tr>(?:(?!<\/tr>)[\s\S])*R4NG3<\/code>[\s\S]*?<\/tr>/, "");
       assert.notEqual(after, html, "row not found");
       writeFileSync(file, after);
     },
@@ -99,7 +99,7 @@ const cases = [
     mutate: (dir) => {
       const payloadFile = join(dir, "src/data/codes.json");
       const payload = JSON.parse(readFileSync(payloadFile, "utf8"));
-      const row = payload.codes.find((r) => r.string === "SNOWY");
+      const row = payload.codes.find((r) => r.string === "R4NG3");
       row.independent_confirmations = 1;
       delete row.verify_in_game;
       writeFileSync(payloadFile, JSON.stringify(payload, null, 2));

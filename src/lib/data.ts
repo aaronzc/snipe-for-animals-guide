@@ -118,24 +118,29 @@ export type NamedZone = {
 export type CommunityFacts = {
   checked_at: string;
   basis: string;
-  zones: {
-    count_official: number;
-    layout_official: string;
-    named: NamedZone[];
-    gaps: string;
-  };
-  animals: {
-    count_official: string;
-    named: NamedAnimal[];
-    gaps: string;
-  };
+  range_gates: {
+    range: number;
+    area: string;
+    status: string;
+    sources: number;
+  }[];
+  dummy_stands: {
+    name: string;
+    cost: string;
+    status: string;
+  }[];
+  guns: {
+    name: string;
+    cost: string;
+    status: string;
+  }[];
+  areas: {
+    name: string;
+    status: string;
+    sources: number;
+  }[];
   rarity_families_official: { name: string; evidence: string }[];
-  instruments: {
-    count_official: string;
-    named: unknown[];
-    gaps: string;
-    effects_split_community: string;
-  };
+  rarity_note: string;
   mechanics: { fact: string; status: string }[];
   update_reports: { report: string; status: string; note: string }[];
 };
@@ -231,7 +236,8 @@ export function getCodes(): CodeRow[] {
 }
 
 /** Two or more independent dated confirmations ⇒ active; anything less stays reported. */
-export function codeDisplayStatus(row: CodeRow): "active" | "reported" {
+export function codeDisplayStatus(row: CodeRow): "active" | "reported" | "expired" {
+  if (row.status === "expired") return "expired";
   return row.status === "active" && row.independent_confirmations >= 2
     ? "active"
     : "reported";

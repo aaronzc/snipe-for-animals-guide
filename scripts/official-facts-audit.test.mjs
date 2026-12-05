@@ -41,7 +41,7 @@ const passRows = (priceOf = (p) => fmt(p.price_robux)) =>
   passes.map((p) => [
     p.name,
     priceOf(p),
-    p.displayDescription + (p.name === "Winter Pass" ? "Record created 26 Nov 2026, 08:54 UTC" : ""),
+    (p.displayDescription || "—") + "Record created 19 Nov 2026, 11:27 UTC",
     "For sale",
   ]);
 
@@ -58,21 +58,21 @@ check("an invented Robux price on a pass row fails", () => {
   const html = section(
     "passes",
     ["Pass", "Price (R$)", "What it does", "Sale status"],
-    passRows((p) => (p.name === "VIP" ? "999" : fmt(p.price_robux))),
+    passRows((p) => (p.name === passes[0].name ? "999" : fmt(p.price_robux))),
   );
   assert.match(auditPassTable(html, passes, labels).join(";"), /price cell "999"/);
 });
 
 check("a foreign effect text on a pass row fails", () => {
   const rows = passRows();
-  rows[0][2] = "Bundle of perks";
+  rows[0][2] = "Bundle of perksRecord created 19 Nov 2026, 11:27 UTC";
   const html = section("passes", ["Pass", "Price (R$)", "What it does", "Sale status"], rows);
   assert.match(auditPassTable(html, passes, labels).join(";"), /effect text/);
 });
 
-check("Winter Pass row keeps its record-created date", () => {
+check("a pass row without its record-created date fails", () => {
   const rows = passRows();
-  rows[0][2] = passes[0].displayDescription;
+  rows[0][2] = passes[0].displayDescription || "—";
   const html = section("passes", ["Pass", "Price (R$)", "What it does", "Sale status"], rows);
   assert.match(auditPassTable(html, passes, labels).join(";"), /record-created date/);
 });
@@ -91,7 +91,7 @@ check("badge table binds each row to its own counts", () => {
   );
   assert.match(
     auditBadgeTable(section("records", ["Icon", "Badge"], rows.slice(0, 4)), badges).join(";"),
-    /4 rows, want 5/,
+    /4 rows, want 8/,
   );
 });
 

@@ -528,11 +528,11 @@ const enCases = [
       const footEnd = html.indexOf("</footer>", footStart);
       if (footStart < 0 || footEnd < footStart) throw new Error("footer not found");
       const foot = html.slice(footStart, footEnd);
-      const m = foot.match(/<a\b[^>]*href="\/zones"[^>]*>\s*Zones\s*<\/a>/i);
-      if (!m) throw new Error("footer /zones guide anchor not found");
+      const m = foot.match(/<a\b[^>]*href="\/range"[^>]*>[^<]*<\/a>/i);
+      if (!m) throw new Error("footer /range guide anchor not found");
       const shadow =
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' +
-        '<a xlink:href="/zones" href="https://example.invalid/wrong" target="_blank" rel="noopener noreferrer">Zones</a>' +
+        '<a xlink:href="/range" href="https://example.invalid/wrong" target="_blank" rel="noopener noreferrer">Range</a>' +
         "</svg>";
       const newFoot = foot.replace(m[0], shadow);
       if (newFoot === foot) throw new Error("case was a no-op");
@@ -542,7 +542,7 @@ const enCases = [
     proof(dir) {
       const html = readFileSync(routeFile(dir, "/"), "utf8");
       return (
-        html.includes('xlink:href="/zones"') &&
+        html.includes('xlink:href="/range"') &&
         html.includes("https://example.invalid/wrong")
       );
     },
@@ -737,35 +737,35 @@ const enCases = [
   },
   {
     id: "undeclared-route-missing-contact",
-    description: "drop /instruments from contract and strip Contact from its footer",
+    description: "drop /range from contract and strip Contact from its footer",
     mutate(dir) {
-      const p = routeFile(dir, "/instruments");
+      const p = routeFile(dir, "/range");
       const doc = parseDoc(readFileSync(p, "utf8"));
       const foot = footerEl(doc);
       const siteNav = findEls(
         foot,
         (el) => el.nodeName === "nav" && getAttr(el, "aria-label") === "Footer",
       )[0];
-      if (!siteNav) throw new Error("site nav missing on /instruments");
+      if (!siteNav) throw new Error("site nav missing on /range");
       const contact = findEls(
         siteNav,
         (el) => el.nodeName === "a" && getAttr(el, "href") === "/contact",
       )[0];
-      if (!contact) throw new Error("contact link missing on /instruments");
+      if (!contact) throw new Error("contact link missing on /range");
       contact.parentNode.childNodes = contact.parentNode.childNodes.filter(
         (c) => c !== contact,
       );
       writeHtml(p, doc);
       const shrunk = {
         ...CONTRACT,
-        routes: CONTRACT.routes.filter((r) => r !== "/instruments"),
-        media_routes: CONTRACT.media_routes.filter((r) => r !== "/instruments"),
-        assets: CONTRACT.assets.filter((a) => a.route !== "/instruments"),
+        routes: CONTRACT.routes.filter((r) => r !== "/range"),
+        media_routes: CONTRACT.media_routes.filter((r) => r !== "/range"),
+        assets: CONTRACT.assets.filter((a) => a.route !== "/range"),
       };
       writeFileSync(join(dir, "shrunk-contract.json"), JSON.stringify(shrunk, null, 2));
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/instruments"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, "/range"), "utf8"));
       const foot = footerEl(doc);
       const siteNav = findEls(
         foot,
@@ -776,11 +776,11 @@ const enCases = [
         (el) => el.nodeName === "a" && getAttr(el, "href") === "/contact",
       ).length;
       const shrunk = JSON.parse(readFileSync(join(dir, "shrunk-contract.json"), "utf8"));
-      return noContact && !shrunk.routes.includes("/instruments");
+      return noContact && !shrunk.routes.includes("/range");
     },
     contractPath: (dir) => join(dir, "shrunk-contract.json"),
     expectError:
-      /exported route not in contract inventory: \/instruments|\/instruments:[\s\S]*Contact|Contact[\s\S]*\/instruments/i,
+      /exported route not in contract inventory: \/range|\/range:[\s\S]*Contact|Contact[\s\S]*\/range/i,
   },
   // §12 late-gate regressions (parsed real-export cases)
   {

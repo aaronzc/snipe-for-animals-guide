@@ -2,7 +2,7 @@
 
 export const SITE_NAME = "Snipe For Animals Guide";
 /** Mark-derived cache version (sha256[:8] of public/mark.svg). Bump only with the mark. */
-export const ICON_VERSION = "v-b3eb80f5";
+export const ICON_VERSION = "v-46cfdc1b";
 /** Pages origin until a purchased domain is attached. */
 export const SITE_FALLBACK_ORIGIN = "https://snipe-for-animals-guide.pages.dev";
 

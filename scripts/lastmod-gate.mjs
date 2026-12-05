@@ -1,5 +1,5 @@
 /**
- * Offline lastmod gate for Wake Up An Animal Guide.
+ * Offline lastmod gate for Snipe For Animals Guide.
  *
  * English-only v1: manifest == declared SITEMAP_LAST_MODIFIED == ROUTES table
  * == sitemap, exactly the contract's expected_public_urls (11), every URL on the
@@ -168,7 +168,7 @@ withCopy(
     const src = readFileSync(p, "utf8");
     writeFileSync(
       p,
-      src.replace(/(path: "\/zones"[^}]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-11-20"),
+      src.replace(/(path: "\/range"[^}]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-11-20"),
     );
   },
   /route table .* != declared/,

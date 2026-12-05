@@ -23,7 +23,7 @@ const OG_FALLBACK: MediaRef = {
 export const VISIBLE_PAGE_MEDIA: Record<string, MediaRef | null> = {
   "/": {
     path: "/media/listing-hero.png",
-    width: 768,
+    width: 767,
     height: 432,
     alt: en.data.media.homeHero.alt,
   },
