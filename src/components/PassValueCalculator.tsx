@@ -163,7 +163,7 @@ export function PassValueCalculator({
         </div>
         <div>
           <dt>{labels.cost}</dt>
-          <dd>R${fmt(cost)}</dd>
+          <dd>{cost > 0 ? `R$${fmt(cost)}` : labels.none}</dd>
         </div>
       </dl>
 
