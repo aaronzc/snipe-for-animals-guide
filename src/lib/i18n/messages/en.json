@@ -11,7 +11,7 @@
     "faqHeading": "FAQ",
     "footerBlurb": "Independent fan guide for the Roblox game by Marde Studios.",
     "footerCopyright": "© {year} {siteName}",
-    "footerSources": "Figures come from the official Roblox listing, badge and store records and public player reports, checked on the dates shown.",
+    "footerSources": "Data checked 5 December 2026.",
     "footer": {
       "guidesAria": "Footer guides",
       "guidesHeading": "Guides",
@@ -85,6 +85,55 @@
         "active": "active",
         "reported": "reported"
       }
+    },
+    "calculator": {
+      "rangeLabel": "Your current Range",
+      "incomeLabel": "Pen income per second (in-game $)",
+      "addPass": "Add {name} — R${price}",
+      "empty": "Enter your Range and pen income to see what each pass changes.",
+      "effectiveRange": "Range with your choices",
+      "nextGate": "Next reported gate",
+      "remaining": "Range still needed",
+      "areasUnlocked": "Areas unlocked",
+      "income": "Income per second",
+      "cost": "Robux total",
+      "none": "None above this Range",
+      "allUnlocked": "Every reported area is unlocked",
+      "note": "Calculated in this browser only — nothing is sent or stored.",
+      "passesLegend": "Passes to include"
+    },
+    "timeline": {
+      "badgeSet": "The eight official badges are created, giving the Collector and Master Hunter Index goals.",
+      "firstCode": "WINTERISCOMING first appears in dated player reports, tying the season name to a 2x Money boost.",
+      "listingUpdate": "The official listing metadata is updated, the closest public stamp to the drop itself.",
+      "launchReport": "Players report the \"Winter is Coming!\" update launching at 13:00 UTC (reported hour, not an official stamp)."
+    },
+    "inventory": {
+      "badges": "Official badges",
+      "badgesRole": "Unlock lines, award counts and lifetime award shares",
+      "passes": "Game passes",
+      "passesRole": "Prices, sale state and record stamps",
+      "codes": "Code rows",
+      "codesRole": "Active, disputed and expired strings",
+      "gates": "Area Range gates",
+      "gatesRole": "Reported threshold for each named area",
+      "dummies": "Dummy stand tiers",
+      "dummiesRole": "Reported cost of each training tier",
+      "guns": "Gun tiers",
+      "gunsRole": "Reported shop price of each gun"
+    },
+    "passOptions": {
+      "effect": {
+        "x2 Money": "Doubles pen income per second",
+        "x2 Range": "Doubles the Range stat"
+      },
+      "alternative": {
+        "x2 Money": "WINTERISCOMING — 2x Money for 5 minutes",
+        "x2 Range": "R4NG3 — 2x Training for 5 minutes"
+      },
+      "bothName": "Both passes",
+      "bothEffect": "Both multipliers, bought separately",
+      "bothAlternative": "No bundle row appears in the store record"
     }
   },
   "pages": {
@@ -145,6 +194,32 @@
                   "value": "{passCount}"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "records",
+          "title": "What is on record",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Every table in this guide comes from one of the six records below. The row count is what the page actually renders, the read date is when that record was pulled, and the source column says whether the row is Roblox data or a dated player report."
+            },
+            {
+              "t": "data",
+              "kind": "recordInventory",
+              "caption": "The six records this guide publishes, with row counts and read dates",
+              "headers": [
+                "Record",
+                "Rows",
+                "Read",
+                "Source"
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Two records are official Roblox data: the badge set and the game-pass list. The code rows, area gates, dummy tiers and gun tiers come from player write-ups; the gates are the settled part of that reporting, while individual stand and gun prices rest on a single report each, which is why those rows carry the lighter label."
             }
           ]
         },
@@ -249,6 +324,31 @@
             {
               "t": "p",
               "text": "A fan-made reference for one Roblox game: place `{placeId}`, universe `{universeId}`, published by the {creator} group. Official records — the listing text, badge counts and pass prices — are read from Roblox and dated on each page; everything a player reported says so in its own row and asks you to verify it in-game. Start with [about](/about) if you want the date model, and the [contact page](/contact) for where account problems actually belong."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "How do I enter a code in Snipe For Animals?",
+              "answer": "Open the Shop button on the left side of the screen, scroll to the box labelled Enter code here, type the string and press REDEEM. WINTERISCOMING and R4NG3 work as of 5 December 2026; the codes page keeps the current status of every row."
+            },
+            {
+              "question": "What does Range limit?",
+              "answer": "Range is a hard cap on shot distance. A shot past the red MAX RANGE marker prints Too Far! and never rolls a catch, which is why Range gates areas: players report thresholds of 750, 3,000, 15,000, 50,000 and 200,000."
+            },
+            {
+              "question": "Do I need a game pass to progress?",
+              "answer": "No. The store lists two passes and both are multipliers: x2 Money at R$99 and x2 Range at R$149. No area, badge or Animal Index stage sits behind a pass in the official records; free play reaches the same gates with more training time."
+            },
+            {
+              "question": "How many badges does the game have?",
+              "answer": "Eight official badges, all created on 1 December 2026. Rookie Hunter is the first catch; Master Hunter, for completing every stage of the Animal Index, has been awarded to 6,140 players at the read date."
+            },
+            {
+              "question": "What is the newest content?",
+              "answer": "The Winter is Coming! update reported for 5 December 2026 pushed the Snow area to the top of the list at a reported 50,000 Range gate. The winter-update page keeps the official stamps and the player reports apart."
             }
           ]
         },
@@ -405,6 +505,55 @@
           ]
         },
         {
+          "t": "section",
+          "id": "timing",
+          "title": "Making the five minutes count",
+          "parts": [
+            {
+              "t": "p",
+              "text": "A boost code is a five-minute window, not a permanent unlock. Both active rows double one number for five minutes: WINTERISCOMING doubles Money and R4NG3 doubles Training. The timer starts when the code is accepted, so the value of a code is decided by what your account is doing during those minutes."
+            },
+            {
+              "t": "features",
+              "items": [
+                "**Redeem WINTERISCOMING with a full pen.** Pen animals pay every second, so a doubled trickle only multiplies income that already exists. Redeem it first, then keep catching while the timer runs.",
+                "**Redeem R4NG3 at a dummy stand, not in the lane.** The row says the boost applies to dummy-stand Range training only; a training boost spent sniping catches nothing extra.",
+                "**A rejected string starts no timer.** If the box refuses a code, nothing is running. Check capitalisation and the digit 3 in R4NG3 before retrying.",
+                "**Permanent doubles live on the pass page.** x2 Money at R$99 and x2 Range at R$149 do the same doubling without a timer, so a player holding unused codes has a free trial of both effects."
+              ]
+            },
+            {
+              "t": "p",
+              "text": "That is why the codes sit before the passes in the loop: both passes are the same two multipliers sold as permanent versions, and a new account can test the effect for five minutes before spending Robux."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "Are the Snipe For Animals codes still working?",
+              "answer": "As of 5 December 2026, WINTERISCOMING and R4NG3 are active, each backed by six independent dated reports. 100KCCU is disputed — two guides listed it working on 3 December and one marked it retired the same day — and CRIMSON is expired."
+            },
+            {
+              "question": "Why does R4NG3 use a number?",
+              "answer": "The working string is R4NG3 with the digit 3 in place of the E. Typed with letters it is rejected; the boost itself is 2x Training for five minutes."
+            },
+            {
+              "question": "Where do I enter a code?",
+              "answer": "Shop button on the left of the screen, scroll to the bottom of the Shop menu, find the box labelled Enter code here, type the string exactly and press REDEEM. A running timer confirms the code was accepted."
+            },
+            {
+              "question": "Do codes stack with game passes?",
+              "answer": "The records do not describe stacking. Both the passes and the active codes are spelled x2, and neither record says whether a code doubles a pass or simply overlaps it, so treat a redeem during a pass as something to check once in your own game rather than a promised x4."
+            },
+            {
+              "question": "Is 100KCCU worth trying?",
+              "answer": "It costs one paste. Dated reports disagree on whether it grants a Lucky Snipe, and a tracker vote share sits near 9% working, so try it once in the Shop box; if the box rejects it, treat the string as retired."
+            }
+          ]
+        },
+        {
           "t": "after",
           "links": [
             {
@@ -513,12 +662,67 @@
         },
         {
           "t": "section",
+          "id": "menus",
+          "title": "Where each system sits on screen",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The listing names five systems without saying where they sit in the interface. Player reports place them like this; each row keeps its label, because the layout can move in an update."
+            },
+            {
+              "t": "features",
+              "items": [
+                "**Shop** — a button on the left side of the screen; it holds the gun and dummy-stand purchases and the code box at the bottom of the menu.",
+                "**My Animals** — the pen screen; Equip Best swaps your highest earners into the open pen slots in one click.",
+                "**Dummy stands** — the training stations; each reported tier trains Range faster than the last.",
+                "**Shooting lane** — the red MAX RANGE marker and the Too Far! warning are what turn your Range stat into a visible wall.",
+                "**Free Chest** — reported beside the Gun Shop in the spawn hub, paying 2x Money and 2x Range after a like and a group join.",
+                "**Bounty Hunter board** — reported to post three quests with a free reroll each, with a Mystery Egg for finishing all three."
+              ]
+            },
+            {
+              "t": "p",
+              "text": "UI names are reported wording, not listing text. The two official records that matter to a new account are the badge list on [badges](/badges) and the two pass prices on [game passes](/game-passes); everything else on screen is verified faster by looking than by reading."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "first-hour",
           "title": "What to do in your first hour",
           "parts": [
             {
               "t": "p",
               "text": "Player reports agree on this order: redeem the [working codes](/codes) first, fill every pen slot and hit Equip Best so income is running, shoot what is already inside your Range rather than staring at locked areas, then train a focused dummy block before buying your next gun. Do the three Bounty Hunter daily quests when you see them — one report describes all three paying out a Mystery Egg, with a free reroll each; verify it in your own shop menu."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "Is Snipe For Animals free to play?",
+              "answer": "Yes. The game is free on Roblox and the only paid items in the store record are two multipliers, x2 Range at R$149 and x2 Money at R$99. No area, badge or Index stage is sold as a pass."
+            },
+            {
+              "question": "How many players fit in one Snipe For Animals server?",
+              "answer": "Six. The listing record shows 6-player servers, R15 avatars, and a Simulation / Tycoon genre, created on 14 November 2026."
+            },
+            {
+              "question": "What should I buy first?",
+              "answer": "Nothing until the pen is full. Player reports agree that Range gates the areas, dummy stands raise Range and pen income funds the stands, so a new account should redeem the working codes, fill the pen and run a dummy block before buying a pass or a high-tier gun."
+            },
+            {
+              "question": "Does Snipe For Animals end?",
+              "answer": "No finish line is published. The long game is the Animal Index, tracked by the Collector and Master Hunter badges, and the rarity ladder whose official badge lines run from catches rarer than 1 in 25,000 to rarer than 1 in 1,000,000."
+            },
+            {
+              "question": "What controls are reported for the game?",
+              "answer": "The mouse shoots and the game prints Too Far! past the range marker. For keyboard play, one reported control set has W zooming the sight in and S zooming out; watch for the on-screen prompt after your first shot."
+            },
+            {
+              "question": "When did Snipe For Animals launch?",
+              "answer": "The listing record dates the game to 14 November 2026. The badge set followed on 1 December 2026, and the first seasonal update was reported for 5 December 2026."
             }
           ]
         },
@@ -592,6 +796,35 @@
         },
         {
           "t": "section",
+          "id": "ladder",
+          "title": "How the gates scale",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Read as one ladder, the reported gates are not evenly spaced: each step multiplies the Range needed for the step before. The table below computes that multiple from the same five reported numbers, so the shape of the climb is visible without trusting an extra source."
+            },
+            {
+              "t": "data",
+              "kind": "gateLadder",
+              "caption": "Reported Range gates with the step multiple computed from the ladder itself",
+              "headers": [
+                "Area",
+                "Range gate",
+                "Step over previous gate"
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Two things follow from the spacing. The 15,000 to 50,000 step is only a 3.3× jump, while the last gate sits at 200,000, so the Snow push is the cheaper of the two late pushes in relative terms. And the 50,000 gate is 67× the first gate, which is why the x2 Range pass is discussed as a training shortcut rather than a way to skip an area: it halves the distance to every gate but opens none of them by itself."
+            },
+            {
+              "t": "p",
+              "text": "The first three gates (750, 3,000 and 15,000) are each a small multiple of the one before, which is why player reports describe the early game as a sequence of short training blocks. The wall is the last two gates: reaching Snow needs the reported Ice Dummy money, and reaching Swamp needs Coral Dummy money, neither of which has a published training rate attached to it."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "dummies",
           "title": "The dummy stand ladder",
           "parts": [
@@ -628,6 +861,21 @@
         },
         {
           "t": "section",
+          "id": "unmeasured",
+          "title": "What the reports do not measure",
+          "parts": [
+            {
+              "t": "p",
+              "text": "No training rate is published: neither the listing nor any dated report gives Range gained per dummy shot, per dollar spent, or per minute. That missing number is why this page has no 'how long to the next gate' estimate. Any such figure would be a guess dressed as a measurement, and a single rebalance would date it."
+            },
+            {
+              "t": "p",
+              "text": "What you can measure yourself is small and useful: note your Range before a dummy block, run the block with R4NG3 active if the code still works, and note your Range after. The gain per block tells you whether the next reported stand tier is worth its price on your account, which is the only currency the shop actually takes."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "cadence",
           "title": "The training cadence",
           "parts": [
@@ -643,6 +891,31 @@
             {
               "t": "p",
               "text": "This cadence is labelled advice, not mechanics — it is the order the community reports converge on, and the x2 Range pass is the permanent version of the same lever."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "How much Range do I need for each area?",
+              "answer": "Players report 750 for Savanna, 3,000 for Jungle, 15,000 for Desert, 50,000 for Snow and 200,000 for Swamp, each backed by two independent dated write-ups on 5 December 2026. The game publishes no official table, so confirm the marker in your lane."
+            },
+            {
+              "question": "Can I buy Range directly with Robux?",
+              "answer": "No direct Range purchase appears in the store record. The only paid Range item is the x2 Range pass at R$149, which doubles the stat. Dummy stands are bought with in-game cash."
+            },
+            {
+              "question": "Do better guns raise Range?",
+              "answer": "No. Guns decide what you can land inside an area you can already reach; Range comes from the dummy stands. When a farther animal prints Too Far!, the next purchase is stand time, not a gun."
+            },
+            {
+              "question": "Why does my shot say Too Far!?",
+              "answer": "Your Range is below the distance the animal sits at. The Too Far! warning replaces the catch roll entirely, so the shot costs nothing but tells you the area gate is not crossed yet."
+            },
+            {
+              "question": "What is the fastest reported way to raise Range?",
+              "answer": "The community answer is the highest dummy tier you can afford, R4NG3 active while it works, plus the x2 Range pass if you buy it. No rate is published, so no minutes-per-gate figure is claimed on this page."
             }
           ]
         },
@@ -713,6 +986,27 @@
         },
         {
           "t": "section",
+          "id": "words",
+          "title": "Which words are official and which are player shorthand",
+          "parts": [
+            {
+              "t": "p",
+              "text": "A few rarity words are printed by the game itself and several more come from players. Mixing them is how invented rarity tables start, so the two sets are kept apart here."
+            },
+            {
+              "t": "features",
+              "items": [
+                "**Official badge words:** Rainbow, Mystery and Colossal — each appears verbatim in an unlock line, for Chasing Rainbows, Mystery Solved and Big Game Hunter.",
+                "**Official ladder:** Lucky Shot requires a catch rarer than 1 in 25,000; One in a Million requires a catch rarer than 1 in 1,000,000. Those are the only official odds statements.",
+                "**Player result rolls:** Normal, Golden and Rainbow, reported in December write-ups; none of the three appears in listing or badge text.",
+                "**Player pen mutations:** Gold and Ruby. Reports describe both as pen-side mutations; no payout table or odds are published.",
+                "**Player size words:** reports mention a size alongside a mutation, but no agreed list exists, so no size table is printed here."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "index",
           "title": "The Animal Index and its stages",
           "parts": [
@@ -728,12 +1022,56 @@
         },
         {
           "t": "section",
+          "id": "pen",
+          "title": "Why the pen decides your catch rate",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Pen income is the only number that compounds. Every pen animal pays cash every second whether you are shooting, training or standing still, so the pen funds the dummy tier that raises Range, and Range opens the area whose herd is worth more per catch. A rare catch is a roll; the income behind the next roll is not."
+            },
+            {
+              "t": "p",
+              "text": "The reports agree on the practical lever: an empty slot earns nothing, and Equip Best loads your highest earners into the open slots. That makes the pen screen the first thing to fix after any catching session, before spending the cash on a gun that may not be the bottleneck."
+            },
+            {
+              "t": "p",
+              "text": "Two numbers on the [badges page](/badges) show why this matters more than chasing one rare animal: Rainbow catches sit at a 68% lifetime award share, while a catch rarer than 1 in 1,000,000 sits at 6.6%. The first is a normal session; the second is a long grind funded by the pen."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "chase",
           "title": "What to chase, in what order",
           "parts": [
             {
               "t": "p",
               "text": "The reported chase order follows the Range gates: fill the Savanna and Jungle stages first because early gates are cheap, take Desert seriously once a mid-tier gun lands, then run for the Snow area the Winter update pushed to the top of every player's list. Rarity is a roll, not a schedule — players report rares turning up after long active sessions rather than idling — so the only reliable odds-adjacent lever is simply catching more often with the largest pen income you have running."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "What animals are in Snipe For Animals?",
+              "answer": "The game does not publish a species list. Official badge lines prove Rainbow, Mystery and Colossal families and a 1-in-1,000,000 catch rung exist; per-area species lists are player-reported and have not settled, so this guide prints none."
+            },
+            {
+              "question": "What does the Animal Index do?",
+              "answer": "Two badges track it: Collector unlocks when you complete a stage of the Animal Index, and Master Hunter unlocks when you complete every stage. The stage list itself is not published by the game."
+            },
+            {
+              "question": "Do bigger animals earn more?",
+              "answer": "Players report that bigger and mutated animals earn more per second in the pen. No official payout table exists, so the exact multiplier is not stated here."
+            },
+            {
+              "question": "What is a Rainbow animal?",
+              "answer": "Rainbow is one of three rarity words in official badge text, paired with the Chasing Rainbows badge. Its odds are not published; the badge record shows a 68% lifetime award share, which measures how many players ever earned it, not your chance on the next catch."
+            },
+            {
+              "question": "Can the Bounty Hunter board give a Mystery animal?",
+              "answer": "One dated report says finishing all three posted quests awards a Mystery Egg, with a free reroll on the quests. It is a single report, so check the board in your own game before counting on it."
             }
           ]
         },
@@ -807,6 +1145,40 @@
         },
         {
           "t": "section",
+          "id": "funnel",
+          "title": "The award funnel, computed from the counts",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Read top to bottom, the eight official counts form a funnel: each row is a smaller share of the players who took the first step. The shares below are calculated from the award counts in the table above, not from a separate source."
+            },
+            {
+              "t": "data",
+              "kind": "badgeFunnel",
+              "caption": "Badge award funnel: share of the first badge and step from the row above",
+              "headers": [
+                "Badge",
+                "Awarded",
+                "Share of Rookie Hunter",
+                "Step from the row above"
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Two drops stand out. Collector, the first Animal Index stage, keeps only about a quarter of Rookie Hunter holders, and Master Hunter keeps a fraction of a percent of them — the Index is where most accounts stop. Lucky Shot, a catch rarer than 1 in 25,000, keeps roughly half of first-catch players, so the rarity chase is far more travelled than the completion chase."
+            },
+            {
+              "t": "p",
+              "text": "The other reading is about direction, not difficulty. Mystery Solved has a lower award count than Collector even though its unlock line is a single catch rather than a whole stage. An award share measures how many players ever reached a badge, not how long it takes, and a rarer family can be reached by a lucky shot on day one."
+            },
+            {
+              "t": "checked",
+              "text": "Funnel shares computed from the official award counts read {badgesDate}."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "reading",
           "title": "Reading the numbers",
           "parts": [
@@ -817,6 +1189,31 @@
             {
               "t": "p",
               "text": "The middle rows measure the rarity chase instead of time spent. One in a Million — a catch rarer than 1 in 1,000,000 — carries a {millionRate} share, roughly one player in fifteen, while Lucky Shot (rarer than 1 in 25,000) sits at two thirds of players who got that far. Read together, the table is the honest difficulty curve: first catch is free, deep rarity is a wall, and the Index is the marathon behind both."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "How many badges are in Snipe For Animals?",
+              "answer": "Eight official badges, all created on 1 December 2026. They cover a first catch, three rarity families, two rarity thresholds, one Index stage and full Index completion."
+            },
+            {
+              "question": "What is the rarest Snipe For Animals badge?",
+              "answer": "Master Hunter, for completing every stage of the Animal Index. It has been awarded to 6,140 players at the read date, a lifetime award share of 0.2%."
+            },
+            {
+              "question": "What does the award share column mean?",
+              "answer": "It is the badge API's winRate: the share of players who ever earned that badge over its lifetime. It is not your chance on the next catch, and it is not a rolling rate per day."
+            },
+            {
+              "question": "How do I unlock Lucky Shot and One in a Million?",
+              "answer": "Lucky Shot requires a catch rarer than 1 in 25,000 and One in a Million a catch rarer than 1 in 1,000,000. Those are the badge records' own unlock lines; the game publishes no per-animal odds."
+            },
+            {
+              "question": "Do the badges give rewards?",
+              "answer": "The records list unlock lines, award counts and creation dates only; no reward field is published. Treat a badge as a progress marker until the game itself shows otherwise."
             }
           ]
         },
@@ -910,6 +1307,53 @@
         },
         {
           "t": "section",
+          "id": "options",
+          "title": "Three ways to buy",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The store lists two passes and no bundle row. Buying both is two separate purchases at the two listed prices, which makes the three options below a real choice rather than an upsell ladder."
+            },
+            {
+              "t": "data",
+              "kind": "passOptions",
+              "caption": "Pass options compared at the store prices, with the free timed equivalents",
+              "headers": [
+                "Option",
+                "Robux",
+                "What it doubles",
+                "Free timed alternative"
+              ]
+            },
+            {
+              "t": "p",
+              "text": "The free alternatives are the two working codes, each a five-minute version of the same multiplier. A player who has not redeemed them yet already owns a short trial of both effects before spending anything."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "calculator",
+          "title": "Pass value calculator",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Enter your current Range and your pen income per second, tick the passes you are considering, and the calculator returns the numbers the two records describe: doubled income, doubled Range, the next reported gate and how much Range is still missing. It runs in this browser and saves nothing."
+            },
+            {
+              "t": "data",
+              "kind": "passCalculator",
+              "caption": "Browser-local pass calculator",
+              "headers": []
+            },
+            {
+              "t": "p",
+              "text": "The gates come from the reported ladder on the [range page](/range); they are player-reported, so treat the next-gate line as a planning target to confirm in-game. The income figure is whatever your own pen shows, typed in by you."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "first",
           "title": "Which to buy first, if any",
           "parts": [
@@ -921,12 +1365,52 @@
         },
         {
           "t": "section",
+          "id": "worth",
+          "title": "What the records cannot price",
+          "parts": [
+            {
+              "t": "p",
+              "text": "There is no published payout rate, so the passes cannot be given a 'pays back in X hours' figure. What can be said from the records is narrower: x2 Money multiplies a number you can already see on your pen, and x2 Range halves the gap to every gate on the ladder. If the pen is nearly empty or your Range is not near a gate, neither number is worth doubling yet."
+            },
+            {
+              "t": "p",
+              "text": "That also explains the order the two passes are usually discussed in. x2 Money at R$99 rewards a pen that is already full; x2 Range at R$149 rewards a gate you are actively grinding. A player who is still filling slots gets more from code timing than from either purchase."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "confirm",
           "title": "Before you pay",
           "parts": [
             {
               "t": "p",
               "text": "Robux prices move by region and on promotions, and the prices above are store records read {passesDate}. Re-confirm the figure inside the in-game store on your own account before buying, and remember pass records being edited (the last edit was 4 December 2026) can mean changed terms without any patch note."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "How much do the Snipe For Animals game passes cost?",
+              "answer": "The store record read on 5 December 2026 lists x2 Range at R$149 and x2 Money at R$99, both for sale. There is no bundle row, so both together come to R$248 as two separate purchases."
+            },
+            {
+              "question": "Is there a 2x luck game pass?",
+              "answer": "No. The store record holds exactly two passes and both are multipliers, one for Range and one for Money. Rarity stays with the gun tier and the catch roll."
+            },
+            {
+              "question": "Do game passes stack with codes?",
+              "answer": "The records do not describe stacking. Both the passes and the active codes are spelled x2, so treat a redeem during a pass as something to check once in your own game rather than a promised x4."
+            },
+            {
+              "question": "Does x2 Range unlock new areas?",
+              "answer": "No. Areas open at Range gates, and the pass doubles your Range stat, so you reach the same gate with less training. It does not lift the gate or open a paid-only area."
+            },
+            {
+              "question": "Is Snipe For Animals pay to win?",
+              "answer": "Every reported gate, badge and Index stage is reachable on R$0; the official records show no paid-only content. The two passes buy time, not access, and the timed codes give a free sample of both effects."
             }
           ]
         },
@@ -978,6 +1462,31 @@
         },
         {
           "t": "section",
+          "id": "timeline",
+          "title": "The dated record",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The drop sits inside a short run of dated stamps. Rows labelled official are records pulled from Roblox; rows labelled community are reports dated by the write-up that carried them."
+            },
+            {
+              "t": "data",
+              "kind": "timeline",
+              "caption": "Dated stamps around the Winter is Coming update",
+              "headers": [
+                "Date",
+                "Event",
+                "Status"
+              ]
+            },
+            {
+              "t": "p",
+              "text": "The gap between the listing update on 4 December and the reported launch hour on 5 December is the honest state of this page: the record proves something changed, and the reporting supplies the name, the hour and the Snow gate."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "reported",
           "title": "What players reported",
           "parts": [
@@ -1017,12 +1526,57 @@
         },
         {
           "t": "section",
+          "id": "verify",
+          "title": "What to check on your own screen",
+          "parts": [
+            {
+              "t": "steps",
+              "items": [
+                "Read your current Range in the lane against the reported 50,000 Snow gate before saving toward anything.",
+                "Open the Shop code box and confirm the WINTERISCOMING timer starts; the codes page dates the string to 5 December 2026.",
+                "Check the dummy stand menu for the Ice Dummy price — reported at $15M — before committing savings to it.",
+                "Note any winter-themed animals you catch in Snow; no agreed species list exists yet, so your own notes are the record."
+              ]
+            },
+            {
+              "t": "p",
+              "text": "If a step disagrees with this page, the gates and prices are the likeliest rows to have moved. They are player-reported numbers carried forward from 5 December 2026, and a seasonal update is exactly when a game retunes them."
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "state",
           "title": "How this page stays honest",
           "parts": [
             {
               "t": "p",
               "text": "This is a snapshot of reporting, not a patch note. As player reports settle — new codes, retuned gates, confirmed animal names — they land here with their own check date, and the claims above get corrected rather than quietly remembered. If you spot a number that no longer matches your game, the [about page](/about) explains where corrections go."
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "When was the Snipe For Animals winter update?",
+              "answer": "Players reported the Winter is Coming! update for 5 December 2026 at 13:00 UTC, and the official listing metadata was updated on 4 December 2026 at 22:29 UTC. The exact launch hour is a player countdown, not an official stamp."
+            },
+            {
+              "question": "What did the winter update add?",
+              "answer": "The reported additions are the Snow area behind a 50,000 Range gate, the Ice Dummy as the training tier for it, and the WINTERISCOMING code. The official listing does not list new animals."
+            },
+            {
+              "question": "Is the WINTERISCOMING code still active?",
+              "answer": "As of 5 December 2026 it is active, backed by six independent dated reports, and grants 2x Money for five minutes. Check the codes page for any later change before relying on it."
+            },
+            {
+              "question": "What Range do I need for the Snow biome?",
+              "answer": "Players report 50,000 Range for Snow, the fourth gate on the ladder after Savanna, Jungle and Desert. Swamp at 200,000 is the deepest reported gate."
+            },
+            {
+              "question": "Are there new codes besides WINTERISCOMING?",
+              "answer": "R4NG3 predates the season — first reported 30 November 2026 and still active at the 5 December read. 100KCCU stays disputed and CRIMSON is expired."
             }
           ]
         },

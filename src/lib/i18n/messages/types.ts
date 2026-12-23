@@ -20,7 +20,13 @@ export type DataKind =
   | "passes"
   | "badges"
   | "namedAnimals"
-  | "namedZones";
+  | "namedZones"
+  | "recordInventory"
+  | "badgeFunnel"
+  | "gateLadder"
+  | "passOptions"
+  | "passCalculator"
+  | "timeline";
 
 export type Spacing = "mt-2" | "mt-3" | "mt-4";
 
@@ -119,6 +125,49 @@ export type Dictionary = {
     media: Record<MediaKey, { alt: string }>;
     labels: Record<(typeof LABEL_KEYS)[number], string> & {
       status: Record<string, string>;
+    };
+    calculator: {
+      rangeLabel: string;
+      passesLegend: string;
+      incomeLabel: string;
+      addPass: string;
+      empty: string;
+      effectiveRange: string;
+      nextGate: string;
+      remaining: string;
+      areasUnlocked: string;
+      income: string;
+      cost: string;
+      none: string;
+      allUnlocked: string;
+      note: string;
+    };
+    timeline: {
+      badgeSet: string;
+      firstCode: string;
+      listingUpdate: string;
+      launchReport: string;
+    };
+    inventory: {
+      badges: string;
+      badgesRole: string;
+      passes: string;
+      passesRole: string;
+      codes: string;
+      codesRole: string;
+      gates: string;
+      gatesRole: string;
+      dummies: string;
+      dummiesRole: string;
+      guns: string;
+      gunsRole: string;
+    };
+    passOptions: {
+      effect: Record<string, string>;
+      alternative: Record<string, string>;
+      bothName: string;
+      bothEffect: string;
+      bothAlternative: string;
     };
   };
   pages: Record<string, PageCopy>;

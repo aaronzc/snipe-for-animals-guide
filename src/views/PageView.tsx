@@ -7,6 +7,7 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { GuideFigure } from "@/components/GuideFigure";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
+import { PassValueCalculator } from "@/components/PassValueCalculator";
 import { Section } from "@/components/Section";
 import { TitleBand } from "@/components/TitleBand";
 import {
@@ -14,6 +15,7 @@ import {
   formatCount,
   formatCstDate,
   formatDayShort,
+  formatLongDate,
   formatStamp,
   getBadges,
   getBadgesPayload,
@@ -376,6 +378,215 @@ function DataPart({
               </tr>
             );
           })}
+        </Table>
+      );
+    }
+
+    case "recordInventory": {
+      const facts = getCommunityFacts();
+      const inv = ctx.dict.data.inventory;
+      const rows = [
+        {
+          name: inv.badges,
+          role: inv.badgesRole,
+          count: getBadges().length,
+          read: getBadgesPayload().checked_at,
+          status: "official",
+        },
+        {
+          name: inv.passes,
+          role: inv.passesRole,
+          count: getPasses().length,
+          read: getPassesPayload().checked_at,
+          status: "official",
+        },
+        {
+          name: inv.codes,
+          role: inv.codesRole,
+          count: getCodes().length,
+          read: getCodesPayload().checked_at,
+          status: "community",
+        },
+        {
+          name: inv.gates,
+          role: inv.gatesRole,
+          count: facts.range_gates.length,
+          read: facts.checked_at,
+          status: "community",
+        },
+        {
+          name: inv.dummies,
+          role: inv.dummiesRole,
+          count: facts.dummy_stands.length,
+          read: facts.checked_at,
+          status: "single-report",
+        },
+        {
+          name: inv.guns,
+          role: inv.gunsRole,
+          count: facts.guns.length,
+          read: facts.checked_at,
+          status: "single-report",
+        },
+      ];
+      return (
+        <Table caption={caption} headers={headers} spacing={spacing}>
+          {rows.map((row) => (
+            <tr key={row.name}>
+              <th scope="row">
+                {row.name}
+                <p className="mt-1 text-sm font-normal text-ink-muted">{row.role}</p>
+              </th>
+              <td className="num">{row.count}</td>
+              <td>
+                <time dateTime={row.read}>{formatLongDate(row.read)}</time>
+              </td>
+              <td>{labels.status[row.status] ?? labels.status.community}</td>
+            </tr>
+          ))}
+        </Table>
+      );
+    }
+
+    case "badgeFunnel": {
+      const rows = [...getBadges()].sort((a, b) => b.awardedCount - a.awardedCount);
+      const top = rows[0]?.awardedCount ?? 1;
+      return (
+        <Table caption={caption} headers={headers} spacing={spacing}>
+          {rows.map((row, index) => {
+            const share = (row.awardedCount / top) * 100;
+            const prev = index > 0 ? rows[index - 1] : null;
+            const step = prev ? (row.awardedCount / prev.awardedCount) * 100 : null;
+            return (
+              <tr key={row.id}>
+                <th scope="row">{row.name}</th>
+                <td className="num">{formatCount(row.awardedCount)}</td>
+                <td className="num">
+                  {share < 1 ? share.toFixed(2) : share.toFixed(0)}%
+                </td>
+                <td className="num">
+                  {step === null
+                    ? labels.noValue
+                    : `${step < 10 ? step.toFixed(1) : step.toFixed(0)}%`}
+                </td>
+              </tr>
+            );
+          })}
+        </Table>
+      );
+    }
+
+    case "gateLadder": {
+      const gates = [...getCommunityFacts().range_gates].sort(
+        (a, b) => a.range - b.range,
+      );
+      const times = (value: number) => `${Math.round(value * 10) / 10}\u00d7`;
+      return (
+        <Table caption={caption} headers={headers} spacing={spacing}>
+          {gates.map((gate, index) => {
+            const prev = index > 0 ? gates[index - 1] : null;
+            return (
+              <tr key={gate.area}>
+                <th scope="row">{gate.area}</th>
+                <td className="num">{formatCount(gate.range)}</td>
+                <td className="num">
+                  {prev ? times(gate.range / prev.range) : labels.noValue}
+                </td>
+              </tr>
+            );
+          })}
+        </Table>
+      );
+    }
+
+    case "passOptions": {
+      const po = ctx.dict.data.passOptions;
+      const passes = getPasses().filter((pass) => pass.isForSale);
+      const total = passes.reduce((sum, pass) => sum + pass.price_robux, 0);
+      return (
+        <Table caption={caption} headers={headers} spacing={spacing}>
+          {passes.map((pass) => (
+            <tr key={pass.id}>
+              <th scope="row">{pass.name}</th>
+              <td className="num">{formatCount(pass.price_robux)}</td>
+              <td>{po.effect[pass.name] ?? labels.noValue}</td>
+              <td>{po.alternative[pass.name] ?? labels.noValue}</td>
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">{po.bothName}</th>
+            <td className="num">{formatCount(total)}</td>
+            <td>{po.bothEffect}</td>
+            <td>{po.bothAlternative}</td>
+          </tr>
+        </Table>
+      );
+    }
+
+    case "passCalculator":
+      return (
+        <PassValueCalculator
+          passes={getPasses()
+            .filter((pass) => pass.isForSale)
+            .map((pass) => ({ name: pass.name, price: pass.price_robux }))}
+          gates={getCommunityFacts().range_gates.map((gate) => ({
+            area: gate.area,
+            range: gate.range,
+          }))}
+          labels={ctx.dict.data.calculator}
+        />
+      );
+
+    case "timeline": {
+      const facts = getCommunityFacts();
+      const tl = ctx.dict.data.timeline;
+      const firstBadge = [...getBadges()].sort((a, b) =>
+        a.created.localeCompare(b.created),
+      )[0];
+      const winterCode = getCodes().find((row) => row.string === "WINTERISCOMING");
+      const report = facts.update_reports[0]?.report ?? "";
+      const reportDate =
+        /on (\d{1,2} [A-Z][a-z]+ \d{4})/.exec(report)?.[1] ??
+        formatLongDate(facts.checked_at);
+      const rows = [
+        {
+          date: firstBadge ? formatLongDate(firstBadge.created) : labels.noValue,
+          at: firstBadge?.created,
+          text: tl.badgeSet,
+          status: "official",
+        },
+        {
+          date: winterCode
+            ? formatLongDate(winterCode.first_reported)
+            : labels.noValue,
+          at: winterCode?.first_reported,
+          text: tl.firstCode,
+          status: "community",
+        },
+        {
+          date: formatStamp(getGamesPayload().game.updated),
+          at: getGamesPayload().game.updated,
+          text: tl.listingUpdate,
+          status: "official",
+        },
+        {
+          date: reportDate,
+          at: undefined,
+          text: tl.launchReport,
+          status: "community",
+        },
+      ];
+      return (
+        <Table caption={caption} headers={headers} spacing={spacing}>
+          {rows.map((row) => (
+            <tr key={row.text}>
+              <th scope="row">
+                {row.at ? <time dateTime={row.at}>{row.date}</time> : row.date}
+              </th>
+              <td>{row.text}</td>
+              <td>{labels.status[row.status] ?? labels.status.community}</td>
+            </tr>
+          ))}
         </Table>
       );
     }

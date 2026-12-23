@@ -61,14 +61,14 @@ export {
  * Keep in sync with `lastmod` on the matching rows in routes.ts.
  */
 export const SITEMAP_LAST_MODIFIED: Partial<Record<string, string>> = {
-  "/": "2026-12-05",
-  "/codes": "2026-12-05",
-  "/how-to-play": "2026-12-05",
-  "/range": "2026-12-05",
-  "/animals": "2026-12-05",
-  "/badges": "2026-12-05",
-  "/game-passes": "2026-12-05",
-  "/winter-update": "2026-12-05",
+  "/": "2026-12-23",
+  "/codes": "2026-12-23",
+  "/how-to-play": "2026-12-23",
+  "/range": "2026-12-23",
+  "/animals": "2026-12-23",
+  "/badges": "2026-12-23",
+  "/game-passes": "2026-12-23",
+  "/winter-update": "2026-12-23",
   "/about": "2026-12-05",
   "/privacy": "2026-12-05",
   "/contact": "2026-12-05",

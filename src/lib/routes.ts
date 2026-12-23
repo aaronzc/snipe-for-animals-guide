@@ -21,14 +21,14 @@ export type SiteRoute = {
  * (/animals, /badges, /game-passes, /winter-update). docs/site-build-spec.md §4.
  */
 export const ROUTES: readonly SiteRoute[] = [
-  { path: "/", label: "Home", nav: "primary", priority: 1.0, lastmod: "2026-12-05" },
-  { path: "/codes", label: "Codes", nav: "primary", priority: 0.98, lastmod: "2026-12-05" },
-  { path: "/how-to-play", label: "How to Play", nav: "primary", priority: 0.96, lastmod: "2026-12-05" },
-  { path: "/range", label: "Range & Dummies", nav: "primary", priority: 0.94, lastmod: "2026-12-05" },
-  { path: "/animals", label: "Animals", nav: "primary", priority: 0.92, lastmod: "2026-12-05" },
-  { path: "/badges", label: "Badges", nav: "primary", priority: 0.9, lastmod: "2026-12-05" },
-  { path: "/game-passes", label: "Game Passes", nav: "primary", priority: 0.88, lastmod: "2026-12-05" },
-  { path: "/winter-update", label: "Winter Update", nav: "primary", priority: 0.86, lastmod: "2026-12-05" },
+  { path: "/", label: "Home", nav: "primary", priority: 1.0, lastmod: "2026-12-23" },
+  { path: "/codes", label: "Codes", nav: "primary", priority: 0.98, lastmod: "2026-12-23" },
+  { path: "/how-to-play", label: "How to Play", nav: "primary", priority: 0.96, lastmod: "2026-12-23" },
+  { path: "/range", label: "Range & Dummies", nav: "primary", priority: 0.94, lastmod: "2026-12-23" },
+  { path: "/animals", label: "Animals", nav: "primary", priority: 0.92, lastmod: "2026-12-23" },
+  { path: "/badges", label: "Badges", nav: "primary", priority: 0.9, lastmod: "2026-12-23" },
+  { path: "/game-passes", label: "Game Passes", nav: "primary", priority: 0.88, lastmod: "2026-12-23" },
+  { path: "/winter-update", label: "Winter Update", nav: "primary", priority: 0.86, lastmod: "2026-12-23" },
   { path: "/about", label: "About", nav: "footer", priority: 0.3, lastmod: "2026-12-05" },
   { path: "/privacy", label: "Privacy", nav: "footer", priority: 0.3, lastmod: "2026-12-05" },
   { path: "/contact", label: "Contact", nav: "footer", priority: 0.3, lastmod: "2026-12-05" },
