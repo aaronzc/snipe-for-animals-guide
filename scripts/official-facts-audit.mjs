@@ -45,7 +45,7 @@ function builtHtml(outDir, route) {
   return file ? readFileSync(file, "utf8") : null;
 }
 
-export const BADGE_NAMES = ["Rookie Hunter", "Chasing Rainbows", "Lucky Shot", "Collector", "Mystery Solved", "Big Game Hunter", "One in a Million", "Master Hunter"];
+export const BADGE_NAMES = ["Rookie Hunter", "Chasing Rainbows", "Lucky Shot", "Mystery Solved", "Collector", "Big Game Hunter", "One in a Million", "Master Hunter", "Case Closed", "Ascension", "Into Infinity", "Christmas Pass"];
 
 /** Payload truth the spec depends on. A drift here is a spec contradiction. */
 export function auditPayloads(cwd = process.cwd()) {
@@ -67,20 +67,22 @@ export function auditPayloads(cwd = process.cwd()) {
   if (gameData.creator?.name !== "Marde Studios") errors.push(`games.json creator ${gameData.creator?.name} != Marde Studios`);
 
   if (JSON.stringify(badges.map((b) => b.name)) !== JSON.stringify(BADGE_NAMES))
-    errors.push(`expected exactly the eight official badges, found [${badges.map((b) => b.name).join(", ")}]`);
+    errors.push(`expected exactly the twelve official badges, found [${badges.map((b) => b.name).join(", ")}]`);
   for (const b of badges) {
     const awarded = b.awardedCount ?? b.awarded_count;
-    if (!Number.isSafeInteger(awarded) || awarded <= 0)
-      errors.push(`badge ${b.name} awardedCount ${awarded} is not a positive integer`);
+    if (!Number.isSafeInteger(awarded) || awarded < 0)
+      errors.push(`badge ${b.name} awardedCount ${awarded} is not a non-negative integer`);
     if (typeof b.winRatePercentage !== "number")
       errors.push(`badge ${b.name} winRatePercentage must be a number`);
   }
 
-  if (passes.length !== 2) errors.push(`expected exactly 2 passes, found ${passes.length}`);
+  if (passes.length !== 7) errors.push(`expected exactly 7 passes, found ${passes.length}`);
   for (const p of passes) {
     if (typeof p.isForSale !== "boolean") errors.push(`pass ${p.name} isForSale must be boolean`);
-    if (typeof p.price_robux !== "number")
-      errors.push(`pass ${p.name} price_robux must be a number, found ${typeof p.price_robux}`);
+    if (p.isForSale && typeof p.price_robux !== "number")
+      errors.push(`pass ${p.name} price_robux must be a number when for sale, found ${typeof p.price_robux}`);
+    if (!p.isForSale && p.price_robux !== null)
+      errors.push(`pass ${p.name} price_robux must be null when not for sale, found ${typeof p.price_robux}`);
   }
 
   if (facts.events !== undefined || facts.endings !== undefined)
@@ -128,7 +130,7 @@ export function auditPassTable(html, passes, labels) {
       errors.push(`pass row "${pass.name}" lost its record-created date`);
   }
   const priceSum = rows.reduce((s, r) => s + (Number(r.cells[1].replace(/,/g, "")) || 0), 0);
-  const wantSum = passes.reduce((s, p) => s + p.price_robux, 0);
+  const wantSum = passes.reduce((s, p) => s + (typeof p.price_robux === "number" ? p.price_robux : 0), 0);
   if (priceSum !== wantSum) errors.push(`pass price column sums to ${priceSum}, payload sums to ${wantSum}`);
   return errors;
 }

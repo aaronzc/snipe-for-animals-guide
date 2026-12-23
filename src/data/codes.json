@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-05T18:40:00+08:00",
+  "checked_at": "2026-12-23T15:45:00+08:00",
   "checked_tz": "Asia/Shanghai (UTC+8)",
   "official_listing": {
-    "checked_at": "2026-12-05T18:35:00+08:00",
+    "checked_at": "2026-12-23T15:45:00+08:00",
     "source": "https://www.roblox.com/games/134649509355224/Snipe-For-Animals",
     "listing_description_contains_code_strings": false,
-    "note": "The official listing description explains the loop only; it prints no promo codes. Every code row below comes from dated public player reports and trackers, cross-checked on 5 December 2026."
+    "note": "The official listing description explains the loop only; it prints no promo codes. Every code row below comes from dated public player reports and trackers, cross-checked on 23 December 2026."
   },
   "publication_rule": "Active requires 2+ independent dated confirmations that the code works (six agree on both active rows here). Rows where dated reports disagree ship as Reported with the disagreement stated. Expired requires 2+ dated reports that the box rejects the code.",
   "publishable_new_codes": [
@@ -15,7 +15,7 @@
   "redemption": {
     "tier": "T1",
     "independent_confirmations": 4,
-    "checked_at": "2026-12-05T18:40:00+08:00",
+    "checked_at": "2026-12-23T15:45:00+08:00",
     "steps": [
       "Launch Snipe For Animals from its Roblox game page.",
       "Click the Shop button on the left side of the screen.",
@@ -31,7 +31,7 @@
       "status": "active",
       "publication_verdict": "confirmed",
       "first_reported": "2026-12-02",
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-23",
       "independent_confirmations": 6,
       "expired": false,
       "reward_note": "The boost doubles pen cash while it runs; redeem it during an active hunting session so the five minutes are not wasted."
@@ -42,7 +42,7 @@
       "status": "active",
       "publication_verdict": "confirmed",
       "first_reported": "2026-11-30",
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-23",
       "independent_confirmations": 6,
       "expired": false,
       "reward_note": "Applies to dummy-stand Range XP only. The string uses the digit 3, not the letter E."
@@ -53,7 +53,7 @@
       "status": "reported",
       "publication_verdict": "disputed",
       "first_reported": "2026-12-02",
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-23",
       "independent_confirmations": 0,
       "expired": false,
       "reward_note": "Dated reports disagree: two guides listed it working on 3 December, one marked it retired the same day, and a tracker vote share sits near 9% working. Try it once in the Shop box; if it is rejected, treat it as retired."
@@ -64,7 +64,7 @@
       "status": "expired",
       "publication_verdict": "expired",
       "first_reported": "2026-11-30",
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-23",
       "independent_confirmations": 0,
       "expired": true,
       "reward_note": "Dated reports from 30 November to 4 December say the code box now rejects it."

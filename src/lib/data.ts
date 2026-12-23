@@ -46,7 +46,7 @@ export type GamePass = {
   productId: number;
   name: string;
   displayDescription: string;
-  price_robux: number;
+  price_robux: number | null;
   isForSale: boolean;
   created: string;
   updated: string;

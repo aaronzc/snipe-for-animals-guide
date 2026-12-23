@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-05T10:21:00Z",
+  "checked_at": "2026-12-23T07:45:00Z",
   "checked_tz": "UTC",
   "source": "https://badges.roblox.com/v1/universes/10776692342/badges",
-  "n_badges": 8,
+  "n_badges": 12,
   "winRate_note": "winRatePercentage is the badge API's lifetime award share - the share of players who ever earned that badge - not your odds per catch.",
   "badges": [
     {
@@ -11,9 +11,9 @@
       "displayDescription": "Catch your first animal",
       "created": "2026-12-01T14:02:56.135+00:00",
       "updated": "2026-12-01T14:02:56.135+00:00",
-      "awardedCount": 4688799,
-      "pastDayAwardedCount": 3183109,
-      "winRatePercentage": 1.0,
+      "awardedCount": 47306564,
+      "pastDayAwardedCount": 1621944,
+      "winRatePercentage": 0.499,
       "iconFile": "media/badge-425837391874052.png"
     },
     {
@@ -22,9 +22,9 @@
       "displayDescription": "Catch a Rainbow animal",
       "created": "2026-12-01T14:04:01.778+00:00",
       "updated": "2026-12-01T14:04:01.778+00:00",
-      "awardedCount": 2732635,
-      "pastDayAwardedCount": 1818443,
-      "winRatePercentage": 0.684,
+      "awardedCount": 24519675,
+      "pastDayAwardedCount": 809681,
+      "winRatePercentage": 0.249,
       "iconFile": "media/badge-2499257498155134.png"
     },
     {
@@ -33,21 +33,10 @@
       "displayDescription": "Make a catch rarer than 1 in 25,000",
       "created": "2026-12-01T14:09:15.1+00:00",
       "updated": "2026-12-01T14:09:15.1+00:00",
-      "awardedCount": 2146582,
-      "pastDayAwardedCount": 1392829,
-      "winRatePercentage": 0.524,
+      "awardedCount": 18343069,
+      "pastDayAwardedCount": 614740,
+      "winRatePercentage": 0.189,
       "iconFile": "media/badge-4458845893516181.png"
-    },
-    {
-      "id": 2484816420984930,
-      "name": "Collector",
-      "displayDescription": "Complete a stage of the Animal Index",
-      "created": "2026-12-01T14:05:00.609+00:00",
-      "updated": "2026-12-01T14:05:00.609+00:00",
-      "awardedCount": 1109514,
-      "pastDayAwardedCount": 700168,
-      "winRatePercentage": 0.263,
-      "iconFile": "media/badge-2484816420984930.png"
     },
     {
       "id": 1668005515947114,
@@ -55,20 +44,31 @@
       "displayDescription": "Catch a Mystery animal",
       "created": "2026-12-01T14:08:56.462+00:00",
       "updated": "2026-12-01T14:08:56.462+00:00",
-      "awardedCount": 1072081,
-      "pastDayAwardedCount": 819800,
-      "winRatePercentage": 0.308,
+      "awardedCount": 14152535,
+      "pastDayAwardedCount": 613415,
+      "winRatePercentage": 0.189,
       "iconFile": "media/badge-1668005515947114.png"
+    },
+    {
+      "id": 2484816420984930,
+      "name": "Collector",
+      "displayDescription": "Complete a stage of the Animal Index",
+      "created": "2026-12-01T14:05:00.609+00:00",
+      "updated": "2026-12-01T14:05:00.609+00:00",
+      "awardedCount": 9009558,
+      "pastDayAwardedCount": 315749,
+      "winRatePercentage": 0.097,
+      "iconFile": "media/badge-2484816420984930.png"
     },
     {
       "id": 4111552837446335,
       "name": "Big Game Hunter",
-      "displayDescription": "Catch a Colossal animal",
+      "displayDescription": "Catch a Colossal or larger animal",
       "created": "2026-12-01T14:10:22.94+00:00",
-      "updated": "2026-12-01T14:10:22.94+00:00",
-      "awardedCount": 642870,
-      "pastDayAwardedCount": 424579,
-      "winRatePercentage": 0.16,
+      "updated": "2026-12-05T22:03:06.889+00:00",
+      "awardedCount": 7661168,
+      "pastDayAwardedCount": 278190,
+      "winRatePercentage": 0.086,
       "iconFile": "media/badge-4111552837446335.png"
     },
     {
@@ -77,9 +77,9 @@
       "displayDescription": "Make a catch rarer than 1 in 1,000,000",
       "created": "2026-12-01T14:09:35.658+00:00",
       "updated": "2026-12-01T14:09:35.658+00:00",
-      "awardedCount": 269389,
-      "pastDayAwardedCount": 176090,
-      "winRatePercentage": 0.066,
+      "awardedCount": 4487522,
+      "pastDayAwardedCount": 188651,
+      "winRatePercentage": 0.058,
       "iconFile": "media/badge-2243048835895296.png"
     },
     {
@@ -88,10 +88,54 @@
       "displayDescription": "Complete every stage of the Animal Index",
       "created": "2026-12-01T14:09:54.697+00:00",
       "updated": "2026-12-01T14:09:54.697+00:00",
-      "awardedCount": 6140,
-      "pastDayAwardedCount": 4272,
-      "winRatePercentage": 0.002,
+      "awardedCount": 169966,
+      "pastDayAwardedCount": 12651,
+      "winRatePercentage": 0.004,
       "iconFile": "media/badge-4460329615835675.png"
+    },
+    {
+      "id": 866795063453397,
+      "name": "Case Closed",
+      "displayDescription": "Find every Mystery animal",
+      "created": "2026-12-21T17:27:50.189+00:00",
+      "updated": "2026-12-21T17:27:50.189+00:00",
+      "awardedCount": 0,
+      "pastDayAwardedCount": 0,
+      "winRatePercentage": 0.0,
+      "iconFile": "media/badge-866795063453397.png"
+    },
+    {
+      "id": 270152836345013,
+      "name": "Ascension",
+      "displayDescription": "Catch an Ascended animal",
+      "created": "2026-12-21T17:28:12.235+00:00",
+      "updated": "2026-12-21T17:28:12.235+00:00",
+      "awardedCount": 0,
+      "pastDayAwardedCount": 0,
+      "winRatePercentage": 0.0,
+      "iconFile": "media/badge-270152836345013.png"
+    },
+    {
+      "id": 2248553242377328,
+      "name": "Into Infinity",
+      "displayDescription": "Catch an Infinite animal",
+      "created": "2026-12-21T17:28:34.463+00:00",
+      "updated": "2026-12-21T17:28:34.463+00:00",
+      "awardedCount": 0,
+      "pastDayAwardedCount": 0,
+      "winRatePercentage": 0.0,
+      "iconFile": "media/badge-2248553242377328.png"
+    },
+    {
+      "id": 60108078904920,
+      "name": "Christmas Pass",
+      "displayDescription": "Finish the Christmas Pass",
+      "created": "2026-12-21T17:46:37.422+00:00",
+      "updated": "2026-12-21T17:47:04.654+00:00",
+      "awardedCount": 0,
+      "pastDayAwardedCount": 0,
+      "winRatePercentage": 0.0,
+      "iconFile": "media/badge-60108078904920.png"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-05T10:22:00Z",
+  "checked_at": "2026-12-23T07:45:00Z",
   "checked_tz": "UTC",
   "source": "https://apis.roblox.com/game-passes/v1/universes/10776692342/game-passes + per-pass product-info",
-  "n_passes": 2,
+  "n_passes": 7,
   "passes": [
     {
       "id": 2092929956,
@@ -12,18 +12,68 @@
       "price_robux": 149,
       "isForSale": true,
       "created": "2026-11-19T11:27:13.938Z",
-      "updated": "2026-12-04T17:40:21.044Z"
+      "updated": "2026-12-15T12:55:22.284Z"
     },
     {
       "id": 2094273964,
       "productId": 3733477015,
       "name": "x2 Money",
       "displayDescription": "",
-      "price_robux": 99,
+      "price_robux": 149,
       "isForSale": true,
       "created": "2026-11-19T11:27:12.005Z",
-      "updated": "2026-12-04T17:42:22.997Z"
+      "updated": "2026-12-15T12:55:22.382Z"
+    },
+    {
+      "id": 2131444721,
+      "productId": 3748559484,
+      "name": "x5 Mystery",
+      "displayDescription": "",
+      "price_robux": null,
+      "isForSale": false,
+      "created": "2026-12-20T02:17:31.82Z",
+      "updated": "2026-12-20T02:17:31.82Z"
+    },
+    {
+      "id": 2129708405,
+      "productId": 3748557682,
+      "name": "x10 Luck",
+      "displayDescription": "",
+      "price_robux": null,
+      "isForSale": false,
+      "created": "2026-12-20T02:12:40.173Z",
+      "updated": "2026-12-20T02:12:40.173Z"
+    },
+    {
+      "id": 2129326377,
+      "productId": 3747301808,
+      "name": "+50% Money",
+      "displayDescription": "",
+      "price_robux": null,
+      "isForSale": false,
+      "created": "2026-12-17T20:43:47.958Z",
+      "updated": "2026-12-17T20:43:47.958Z"
+    },
+    {
+      "id": 2122346482,
+      "productId": 3743512283,
+      "name": "Christmas Pass Premium",
+      "displayDescription": "",
+      "price_robux": null,
+      "isForSale": false,
+      "created": "2026-12-12T00:06:03.553Z",
+      "updated": "2026-12-12T09:38:21.96Z"
+    },
+    {
+      "id": 2120342594,
+      "productId": 3743510956,
+      "name": "Christmas Pass Plus",
+      "displayDescription": "",
+      "price_robux": null,
+      "isForSale": false,
+      "created": "2026-12-12T00:04:17.834Z",
+      "updated": "2026-12-12T09:15:25.243Z"
     }
   ],
-  "note": "Both records carry an empty developer description; the names x2 Range and x2 Money are the official wording. Record updates (4 Dec 2026) are store edits, not patch evidence."
+  "note": "Two records (x2 Range, x2 Money) are for sale at R$149 each; five further records created 12-20 December 2026 are listed not for sale with no price. Every developer description field is empty, so the names are the official wording. Record updates are store edits, not patch evidence."
 }

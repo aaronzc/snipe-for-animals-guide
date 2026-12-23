@@ -129,6 +129,50 @@
       "sha256": "37ef8b34b3e49cd38bad7019f24a85cb62f66cf45c18afadae509b3c704eb677",
       "alt": "Master Hunter",
       "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-866795063453397",
+      "kind": "badge_icon",
+      "path": "/media/badge-866795063453397.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "16e2fb341f0ad04ac4d65ece8a1671ccba55527052216fbb3c3cc08ac6af61e4",
+      "alt": "Case Closed",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-270152836345013",
+      "kind": "badge_icon",
+      "path": "/media/badge-270152836345013.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "507f69dcf9d155455537e133cf76493a1a76d4a6f0465490710ee3403c85d566",
+      "alt": "Ascension",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-2248553242377328",
+      "kind": "badge_icon",
+      "path": "/media/badge-2248553242377328.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "8cf7f31629aa27ebfaa11f5162afbb5932da5355edd2bc72d4fa15e9d7cc447c",
+      "alt": "Into Infinity",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
+    },
+    {
+      "id": "badge-60108078904920",
+      "kind": "badge_icon",
+      "path": "/media/badge-60108078904920.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "1fd9d7bb925f768d4a34781c31610683140fb8b2b89328a570d84ea508d6c032",
+      "alt": "Christmas Pass",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10776692342, rendered in its own table row."
     }
   ],
   "declared_none": {

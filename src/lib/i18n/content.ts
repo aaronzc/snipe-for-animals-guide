@@ -47,17 +47,21 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
   const x2Breath = priceOf("x2 BREATH");
   const winter = passes.find((p) => p.name === "Winter Pass");
   const cheapest = [...passes]
-    .filter((p) => p.isForSale)
+    .filter((p) => p.isForSale && p.price_robux != null)
     .reduce<GamePass | null>(
-      (best, p) => (best == null || p.price_robux < best.price_robux ? p : best),
+      (best, p) =>
+        best == null || (p.price_robux ?? Infinity) < (best.price_robux ?? Infinity)
+          ? p
+          : best,
       null,
     );
 
   const initialBadge = badges.reduce((a, b) =>
     b.awardedCount > a.awardedCount ? b : a,
   );
-  const rarestBadge = badges.reduce((a, b) =>
-    a.awardedCount < b.awardedCount ? a : b,
+  const awardedBadges = badges.filter((b) => b.awardedCount > 0);
+  const rarestBadge = (awardedBadges.length ? awardedBadges : badges).reduce(
+    (a, b) => (a.awardedCount < b.awardedCount ? a : b),
   );
 
   const animalCount = "41+";

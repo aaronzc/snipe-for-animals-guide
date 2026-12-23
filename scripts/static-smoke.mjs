@@ -375,7 +375,7 @@ for (const [route, floor] of Object.entries(WORD_FLOORS)) {
   const html = readFileSync(routeHtmlPath("/badges"), "utf8");
   const table = html.match(/<section[^>]*id="records"[\s\S]*?<\/section>/)?.[0] ?? "";
   const rows = [...table.matchAll(/<tr[\s\S]*?<\/tr>/g)].filter((m) => !/<th scope="col"/.test(m[0]));
-  if (badgeRows.length !== 8) fail(`badges.json must carry the eight official badges, found ${badgeRows.length}`);
+  if (badgeRows.length !== 12) fail(`badges.json must carry the twelve official badges, found ${badgeRows.length}`);
   else if (rows.length !== badgeRows.length) fail(`/badges record table renders ${rows.length} rows, want ${badgeRows.length}`);
   else ok(`/badges record table renders ${rows.length} official badge rows`);
   for (const route of ROUTES.filter((r) => r !== "/badges")) {
@@ -401,16 +401,17 @@ for (const [route, floor] of Object.entries(WORD_FLOORS)) {
   for (const name of PASS_NAMES) {
     if (!text.includes(name)) fail(`/game-passes missing pass record "${name}"`);
   }
-  if (passesPayload.passes.length !== 2 || passesPayload.passes.some((p) => typeof p.price_robux !== "number")) {
-    fail("the pass payload is not the two priced rows the spec pins — stop and report");
+  const salePasses = passesPayload.passes.filter((p) => p.isForSale);
+  if (passesPayload.passes.length !== 7 || salePasses.some((p) => typeof p.price_robux !== "number")) {
+    fail("the pass payload is not the seven records with priced for-sale rows the spec pins — stop and report");
   }
   const robuxShown = [...text.matchAll(/(\d[\d,]*)\s*(?:R\$|Robux\b)/gi)].map((m) => Number(m[1].replace(/,/g, "")));
-  for (const p of passesPayload.passes) {
+  for (const p of salePasses) {
     if (!robuxShown.includes(p.price_robux) && !text.includes(String(p.price_robux))) {
       fail(`/game-passes does not show the price ${p.price_robux} for ${p.name}`);
     }
   }
-  ok(`/game-passes names all ${PASS_NAMES.length} priced pass records`);
+  ok(`/game-passes names all ${PASS_NAMES.length} pass records (${salePasses.length} priced)`);
 }
 
 {

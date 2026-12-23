@@ -37,12 +37,12 @@ const cases = [
   },
   {
     id: "badge-share-hand-edited",
-    mutate: (r) => edit(r, "/badges", "0.684", "0.999"),
+    mutate: (r) => edit(r, "/badges", "0.249", "0.999"),
     error: /win-rate cell/,
   },
   {
     id: "badge-count-edited",
-    mutate: (r) => edit(r, "/badges", "4,688,799", "999,999"),
+    mutate: (r) => edit(r, "/badges", "47,306,564", "999,999"),
     error: /badge .* count/,
   },
   {
@@ -68,7 +68,7 @@ const cases = [
   {
     id: "pass-count-shortened",
     mutate: (r) => patchJson(r, "src/data/game-passes.json", (d) => { d.passes = d.passes.slice(0, 1); }),
-    error: /expected exactly 2 passes|pass table inventory/,
+    error: /expected exactly 7 passes|pass table inventory/,
   },
 ];
 

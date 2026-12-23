@@ -2,19 +2,21 @@
  * Offline lastmod gate for Snipe For Animals Guide.
  *
  * English-only v1: manifest == declared SITEMAP_LAST_MODIFIED == ROUTES table
- * == sitemap, exactly the contract's expected_public_urls (11), every URL on the
- * single build-day stamp (this site's launch day). No revision history is consulted.
+ * == sitemap, exactly the contract's expected_public_urls (11). This site has
+ * per-route significant-change dates: each URL carries its own reviewed stamp,
+ * no earlier than launch day and never in the future. No revision history is consulted.
  */
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { cstToday } from "../src/lib/sitemap-dates.mjs";
 
 const ROOT = resolve(process.cwd());
 const MANIFEST = join(ROOT, "src/generated/sitemap-lastmod.json");
 const SITEMAP = join(ROOT, "out/sitemap.xml");
-const BUILD_DAY = "2026-12-05";
-const TODAY = process.env.SITEMAP_TODAY || BUILD_DAY;
+const LAUNCH_DAY = "2026-12-05";
+const TODAY = process.env.SITEMAP_TODAY || cstToday();
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 let failures = 0;
@@ -95,7 +97,7 @@ function checkTree(manifestPath, sitemapPath, root = ROOT) {
     if (!ISO.test(String(date))) errors.push(`${path}: manifest date ${date} is not YYYY-MM-DD`);
     else if (date > TODAY) errors.push(`${path}: manifest date ${date} is in the future`);
     else if (date !== declared[path]) errors.push(`${path}: manifest ${date} != declared ${declared[path]}`);
-    if (declared[path] !== BUILD_DAY) errors.push(`${path}: declared ${declared[path]} != build-day stamp ${BUILD_DAY}`);
+    if (declared[path] < LAUNCH_DAY) errors.push(`${path}: declared ${declared[path]} is before launch day ${LAUNCH_DAY}`);
     if (table[path] !== declared[path]) errors.push(`${path}: route table ${table[path]} != declared ${declared[path]}`);
     if (built[path] !== routes[path]) {
       errors.push(`${path}: sitemap ${built[path]} != manifest ${routes[path]}`);
@@ -182,9 +184,8 @@ withCopy(
     writeFileSync(
       p,
       xml.replace(
-        `<lastmod>${BUILD_DAY}T00:00:00.000Z</lastmod>`,
+        /<lastmod>\d{4}-\d{2}-\d{2}T00:00:00\.000Z<\/lastmod>/,
         "<lastmod>2026-11-19T00:00:00.000Z</lastmod>",
-        1,
       ),
     );
   },

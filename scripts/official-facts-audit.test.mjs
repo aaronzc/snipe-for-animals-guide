@@ -37,7 +37,9 @@ const section = (id, head, rows) =>
     .map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join("")}</tr>`)
     .join("")}</tbody></table></section></main></body></html>`;
 
-const passRows = (priceOf = (p) => fmt(p.price_robux)) =>
+const priceCell = (p) =>
+  p.isForSale && p.price_robux != null ? fmt(p.price_robux) : labels.notForSale;
+const passRows = (priceOf = priceCell) =>
   passes.map((p) => [
     p.name,
     priceOf(p),
@@ -58,7 +60,7 @@ check("an invented Robux price on a pass row fails", () => {
   const html = section(
     "passes",
     ["Pass", "Price (R$)", "What it does", "Sale status"],
-    passRows((p) => (p.name === passes[0].name ? "999" : fmt(p.price_robux))),
+    passRows((p) => (p.name === passes[0].name ? "999" : priceCell(p))),
   );
   assert.match(auditPassTable(html, passes, labels).join(";"), /price cell "999"/);
 });
@@ -91,7 +93,7 @@ check("badge table binds each row to its own counts", () => {
   );
   assert.match(
     auditBadgeTable(section("records", ["Icon", "Badge"], rows.slice(0, 4)), badges).join(";"),
-    /4 rows, want 8/,
+    /4 rows, want 12/,
   );
 });
 

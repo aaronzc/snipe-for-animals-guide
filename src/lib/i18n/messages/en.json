@@ -4,14 +4,14 @@
     "siteName": "Snipe For Animals Guide",
     "siteShort": "Snipe For Animals",
     "defaultTitle": "Snipe For Animals on Roblox — Codes, Range, Badges & Animals",
-    "defaultDescription": "A player guide to Snipe For Animals on Roblox: working codes, the Range gates for every area, all eight badges with official award counts, and the gun and dummy ladders.",
+    "defaultDescription": "A player guide to Snipe For Animals on Roblox: working codes, the Range gates for every area, all twelve badges with official award counts, and the gun and dummy ladders.",
     "primaryNavLabel": "Primary",
     "languageSwitcherAria": "Language",
     "afterThis": "After this",
     "faqHeading": "FAQ",
     "footerBlurb": "Independent fan guide for the Roblox game by Marde Studios.",
     "footerCopyright": "© {year} {siteName}",
-    "footerSources": "Data checked 5 December 2026.",
+    "footerSources": "Data checked 23 December 2026.",
     "footer": {
       "guidesAria": "Footer guides",
       "guidesHeading": "Guides",
@@ -103,9 +103,9 @@
       "passesLegend": "Passes to include"
     },
     "timeline": {
-      "badgeSet": "The eight official badges are created, giving the Collector and Master Hunter Index goals.",
+      "badgeSet": "The first eight official badges are created, giving the Collector and Master Hunter Index goals.",
       "firstCode": "WINTERISCOMING first appears in dated player reports, tying the season name to a 2x Money boost.",
-      "listingUpdate": "The official listing metadata is updated, the closest public stamp to the drop itself.",
+      "listingUpdate": "The official listing metadata is updated again, the latest official stamp on the public record.",
       "launchReport": "Players report the \"Winter is Coming!\" update launching at 13:00 UTC (reported hour, not an official stamp)."
     },
     "inventory": {
@@ -131,7 +131,7 @@
         "x2 Money": "WINTERISCOMING — 2x Money for 5 minutes",
         "x2 Range": "R4NG3 — 2x Training for 5 minutes"
       },
-      "bothName": "Both passes",
+      "bothName": "Both for-sale passes",
       "bothEffect": "Both multipliers, bought separately",
       "bothAlternative": "No bundle row appears in the store record"
     }
@@ -140,14 +140,14 @@
     "/": {
       "meta": {
         "title": "Snipe For Animals on Roblox — Codes, Range, Badges & Animals",
-        "description": "A player guide to Snipe For Animals on Roblox: working codes, the Range gates for every area, all eight badges with official award counts, and the gun and dummy ladders.",
+        "description": "A player guide to Snipe For Animals on Roblox: working codes, the Range gates for every area, all twelve badges with official award counts, and the gun and dummy ladders.",
         "h1": "Snipe For Animals Guide"
       },
       "blocks": [
         {
           "t": "hero",
           "kicker": "Independent player guide to {gameName} on Roblox by {creator}",
-          "lead": "Snipe For Animals is a Roblox tycoon where distance is the whole game: your Range decides which animals you can even attempt, your pen turns catches into cash, and everything else is spending. This guide keeps the live tables the game does not put in one place — dated codes, both game passes with store prices, and all eight official badges with their award counts.",
+          "lead": "Snipe For Animals is a Roblox tycoon where distance is the whole game: your Range decides which animals you can even attempt, your pen turns catches into cash, and everything else is spending. This guide keeps the live tables the game does not put in one place — dated codes, every game pass record with store prices, and all twelve official badges with their award counts.",
           "actions": [
             {
               "label": "Working codes",
@@ -233,7 +233,7 @@
               "items": [
                 "**Codes:** {activeCodeCount} strings work as of {codesDate}. `{activeCode}` doubles Money for five minutes and `R4NG3` doubles Training for five minutes. A third, `100KCCU`, is reported with disagreement, and `CRIMSON` is dead — all four rows sit on the [codes page](/codes).",
                 "**Range is the gate:** players report area thresholds at 750, 3,000, 15,000, 50,000 and 200,000 Range, and dummy stands are the only published way to raise it. The full ladder is on the [Range page](/range).",
-                "**Passes:** the store lists {passCount} game passes, both for sale — x2 Range at R$149 and x2 Money at R$99. Prices and decision help are on [game passes](/game-passes).",
+                "**Passes:** the store lists {passCount} game passes; x2 Range and x2 Money are for sale at R$149 each, and the other five are listed not for sale. Prices and decision help are on [game passes](/game-passes).",
                 "**Badges:** the game carries {badgeCount} official badges. {badgeTopName} sits at a {badgeTopRate} lifetime award share and {badgeWallName} at {badgeWallRate} — the exact counts are on [badges](/badges).",
                 "**Areas:** the game has {zoneCount} named areas spread down the shooting lane, with the newest one at the farthest Range."
               ]
@@ -273,7 +273,7 @@
                 {
                   "kicker": "Badges",
                   "title": "Award counts and win rates",
-                  "body": "All eight official records with how deep the catch ladder actually goes.",
+                  "body": "All twelve official records with how deep the catch ladder actually goes.",
                   "href": "/badges"
                 },
                 {
@@ -332,7 +332,7 @@
           "items": [
             {
               "question": "How do I enter a code in Snipe For Animals?",
-              "answer": "Open the Shop button on the left side of the screen, scroll to the box labelled Enter code here, type the string and press REDEEM. WINTERISCOMING and R4NG3 work as of 5 December 2026; the codes page keeps the current status of every row."
+              "answer": "Open the Shop button on the left side of the screen, scroll to the box labelled Enter code here, type the string and press REDEEM. WINTERISCOMING and R4NG3 work as of 23 December 2026; the codes page keeps the current status of every row."
             },
             {
               "question": "What does Range limit?",
@@ -340,11 +340,11 @@
             },
             {
               "question": "Do I need a game pass to progress?",
-              "answer": "No. The store lists two passes and both are multipliers: x2 Money at R$99 and x2 Range at R$149. No area, badge or Animal Index stage sits behind a pass in the official records; free play reaches the same gates with more training time."
+              "answer": "No. The store record lists {passCount} passes: x2 Money and x2 Range are for sale at R$149 each and both are multipliers. The other five records are listed not for sale with empty descriptions. No area, badge or Animal Index stage sits behind a pass in the official records; free play reaches the same gates with more training time."
             },
             {
               "question": "How many badges does the game have?",
-              "answer": "Eight official badges, all created on 1 December 2026. Rookie Hunter is the first catch; Master Hunter, for completing every stage of the Animal Index, has been awarded to 6,140 players at the read date."
+              "answer": "Twelve official badges: eight created on 1 December 2026 and four created on 21 December 2026. Rookie Hunter is the first catch; Master Hunter, for completing every stage of the Animal Index, has been awarded to 169,966 players at the read date."
             },
             {
               "question": "What is the newest content?",
@@ -386,7 +386,7 @@
     "/codes": {
       "meta": {
         "title": "Snipe For Animals Codes (December 2026)",
-        "description": "The Snipe For Animals codes working as of 5 December 2026, what each boost gives, how to redeem them in the Shop, and why a rejected code fails.",
+        "description": "The Snipe For Animals codes working as of 23 December 2026, what each boost gives, how to redeem them in the Shop, and why a rejected code fails.",
         "h1": "Snipe For Animals Codes"
       },
       "blocks": [
@@ -452,7 +452,7 @@
             {
               "t": "data",
               "kind": "redemptionSteps",
-              "caption": "Redeem steps as reported 5 December 2026",
+              "caption": "Redeem steps as reported 23 December 2026",
               "headers": [
                 "Step",
                 "Action"
@@ -519,12 +519,12 @@
                 "**Redeem WINTERISCOMING with a full pen.** Pen animals pay every second, so a doubled trickle only multiplies income that already exists. Redeem it first, then keep catching while the timer runs.",
                 "**Redeem R4NG3 at a dummy stand, not in the lane.** The row says the boost applies to dummy-stand Range training only; a training boost spent sniping catches nothing extra.",
                 "**A rejected string starts no timer.** If the box refuses a code, nothing is running. Check capitalisation and the digit 3 in R4NG3 before retrying.",
-                "**Permanent doubles live on the pass page.** x2 Money at R$99 and x2 Range at R$149 do the same doubling without a timer, so a player holding unused codes has a free trial of both effects."
+                "**Permanent doubles live on the pass page.** x2 Money at R$149 and x2 Range at R$149 do the same doubling without a timer, so a player holding unused codes has a free trial of both effects."
               ]
             },
             {
               "t": "p",
-              "text": "That is why the codes sit before the passes in the loop: both passes are the same two multipliers sold as permanent versions, and a new account can test the effect for five minutes before spending Robux."
+              "text": "That is why the codes sit before the passes in the loop: the for-sale passes are the same two multipliers sold as permanent versions, and a new account can test the effect for five minutes before spending Robux."
             }
           ]
         },
@@ -533,7 +533,7 @@
           "items": [
             {
               "question": "Are the Snipe For Animals codes still working?",
-              "answer": "As of 5 December 2026, WINTERISCOMING and R4NG3 are active, each backed by six independent dated reports. 100KCCU is disputed — two guides listed it working on 3 December and one marked it retired the same day — and CRIMSON is expired."
+              "answer": "As of 23 December 2026, WINTERISCOMING and R4NG3 are active, each backed by six independent dated reports. 100KCCU is disputed — two guides listed it working on 3 December and one marked it retired the same day — and CRIMSON is expired."
             },
             {
               "question": "Why does R4NG3 use a number?",
@@ -545,7 +545,7 @@
             },
             {
               "question": "Do codes stack with game passes?",
-              "answer": "The records do not describe stacking. Both the passes and the active codes are spelled x2, and neither record says whether a code doubles a pass or simply overlaps it, so treat a redeem during a pass as something to check once in your own game rather than a promised x4."
+              "answer": "The records do not describe stacking. Both the for-sale passes and the active codes are spelled x2, and neither record says whether a code doubles a pass or simply overlaps it, so treat a redeem during a pass as something to check once in your own game rather than a promised x4."
             },
             {
               "question": "Is 100KCCU worth trying?",
@@ -702,7 +702,7 @@
           "items": [
             {
               "question": "Is Snipe For Animals free to play?",
-              "answer": "Yes. The game is free on Roblox and the only paid items in the store record are two multipliers, x2 Range at R$149 and x2 Money at R$99. No area, badge or Index stage is sold as a pass."
+              "answer": "Yes. The game is free on Roblox and the only purchasable items in the store record are two multipliers, x2 Range and x2 Money, at R$149 each. No area, badge or Index stage is sold as a pass."
             },
             {
               "question": "How many players fit in one Snipe For Animals server?",
@@ -1101,7 +1101,7 @@
     "/badges": {
       "meta": {
         "title": "Snipe For Animals Badges: Award Counts and Win Rates",
-        "description": "The eight official Snipe For Animals badges with each award count, lifetime win rate and unlock condition, read from the Roblox badge records on 5 December 2026.",
+        "description": "The twelve official Snipe For Animals badges with each award count, lifetime win rate and unlock condition, read from the Roblox badge records on 23 December 2026.",
         "h1": "Snipe For Animals Badges"
       },
       "blocks": [
@@ -1113,7 +1113,7 @@
         {
           "t": "section",
           "id": "records",
-          "title": "The eight official badges",
+          "title": "The twelve official badges",
           "parts": [
             {
               "t": "p",
@@ -1135,7 +1135,7 @@
             },
             {
               "t": "p",
-              "text": "The eight records were created together on 1 December 2026, two weeks after launch — the badge set arrived as its own drop, which is why every creation stamp reads the same day."
+              "text": "Eight of the twelve records were created together on 1 December 2026, two weeks after launch; the other four (Case Closed, Ascension, Into Infinity and Christmas Pass) were created on 21 December 2026 and had no awards yet at the read date."
             },
             {
               "t": "checked",
@@ -1150,7 +1150,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "Read top to bottom, the eight official counts form a funnel: each row is a smaller share of the players who took the first step. The shares below are calculated from the award counts in the table above, not from a separate source."
+              "text": "Read top to bottom, the twelve official counts form a funnel: each row is a smaller share of the players who took the first step, and the four newest records sit at zero awards. The shares below are calculated from the award counts in the table above, not from a separate source."
             },
             {
               "t": "data",
@@ -1165,11 +1165,11 @@
             },
             {
               "t": "p",
-              "text": "Two drops stand out. Collector, the first Animal Index stage, keeps only about a quarter of Rookie Hunter holders, and Master Hunter keeps a fraction of a percent of them — the Index is where most accounts stop. Lucky Shot, a catch rarer than 1 in 25,000, keeps roughly half of first-catch players, so the rarity chase is far more travelled than the completion chase."
+              "text": "Two drops stand out. Collector, the first Animal Index stage, keeps under a fifth of Rookie Hunter holders, and Master Hunter keeps well under one percent of them — the Index is where most accounts stop. Lucky Shot, a catch rarer than 1 in 25,000, keeps about two fifths of first-catch players, so the rarity chase is far more travelled than the completion chase."
             },
             {
               "t": "p",
-              "text": "The other reading is about direction, not difficulty. Mystery Solved has a lower award count than Collector even though its unlock line is a single catch rather than a whole stage. An award share measures how many players ever reached a badge, not how long it takes, and a rarer family can be reached by a lucky shot on day one."
+              "text": "The other reading is about direction, not difficulty. Lucky Shot, a catch rarer than 1 in 25,000, has been awarded 18.3 million times, more than Collector's 9.0 million, even though both look like late-game goals. An award share measures how many players ever reached a badge, not how long it takes, and a rarer family can be reached by a lucky shot on day one."
             },
             {
               "t": "checked",
@@ -1184,11 +1184,11 @@
           "parts": [
             {
               "t": "p",
-              "text": "The funnel's two ends are the story. {badgeTopName} sits at a {badgeTopRate} lifetime award share — catching a first animal is the one step nearly everyone takes. {badgeWallName} sits at {badgeWallRate}: completing every stage of the Animal Index has been reached by about six thousand players, and it is the badge that marks the real long game."
+              "text": "The funnel's two ends are the story. {badgeTopName} sits at a {badgeTopRate} lifetime award share — about half of all players have taken the first catch. {badgeWallName} sits at {badgeWallRate}: completing every stage of the Animal Index has been reached by 169,966 players, and it is the rarest badge that has actually been awarded. Four badges added on 21 December 2026 still show zero awards."
             },
             {
               "t": "p",
-              "text": "The middle rows measure the rarity chase instead of time spent. One in a Million — a catch rarer than 1 in 1,000,000 — carries a {millionRate} share, roughly one player in fifteen, while Lucky Shot (rarer than 1 in 25,000) sits at two thirds of players who got that far. Read together, the table is the honest difficulty curve: first catch is free, deep rarity is a wall, and the Index is the marathon behind both."
+              "text": "The middle rows measure the rarity chase instead of time spent. One in a Million — a catch rarer than 1 in 1,000,000 — carries a {millionRate} lifetime award share, roughly one player in seventeen, while Lucky Shot (rarer than 1 in 25,000) sits at 0.189, under a fifth of all players. Read together, the table is the honest difficulty curve: first catch is about half of players, deep rarity is a wall, and the Index is the marathon behind both."
             }
           ]
         },
@@ -1197,11 +1197,11 @@
           "items": [
             {
               "question": "How many badges are in Snipe For Animals?",
-              "answer": "Eight official badges, all created on 1 December 2026. They cover a first catch, three rarity families, two rarity thresholds, one Index stage and full Index completion."
+              "answer": "Twelve official badges: eight created on 1 December 2026 and four created on 21 December 2026. They cover a first catch, three rarity families, two rarity thresholds, one Index stage, full Index completion, and the newer Case Closed, Ascension, Into Infinity and Christmas Pass goals."
             },
             {
               "question": "What is the rarest Snipe For Animals badge?",
-              "answer": "Master Hunter, for completing every stage of the Animal Index. It has been awarded to 6,140 players at the read date, a lifetime award share of 0.2%."
+              "answer": "Master Hunter, for completing every stage of the Animal Index, is the rarest badge that has been awarded: 169,966 players at the read date, a lifetime award share of 0.004 (0.4%). Four badges added on 21 December 2026 (Case Closed, Ascension, Into Infinity and Christmas Pass) show zero awards so far."
             },
             {
               "question": "What does the award share column mean?",
@@ -1239,14 +1239,14 @@
     "/game-passes": {
       "meta": {
         "title": "Snipe For Animals Game Passes: x2 Range and x2 Money Prices",
-        "description": "Both Snipe For Animals game passes with live Robux prices, what each multiplier actually doubles, which to buy first, and what free play already covers.",
+        "description": "Every Snipe For Animals game pass record, the two for sale at R$149 each, what each multiplier doubles, which to buy first, and what free play already covers.",
         "h1": "Snipe For Animals Game Passes"
       },
       "blocks": [
         {
           "t": "title",
           "kicker": "Store prices read {passesDate}",
-          "lead": "There are exactly {passCount} game passes on Snipe For Animals, and both are multipliers rather than unlocks: x2 Range at R$149 and x2 Money at R$99. Neither opens a gate you cannot reach for free — they bend the two numbers the whole game runs on. This page prices the decision, says plainly what the records do not describe, and compares both against the free codes that do similar work for five minutes at a time."
+          "lead": "The store record holds {passCount} game passes on Snipe For Animals; only x2 Range and x2 Money are currently for sale, and both are multipliers rather than unlocks at R$149 each. Neither opens a gate you cannot reach for free — they bend the two numbers the whole game runs on. This page prices the decision, says plainly what the records do not describe, and compares both against the free codes that do similar work for five minutes at a time."
         },
         {
           "t": "section",
@@ -1255,7 +1255,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "The table is a direct read of the official pass records — names, prices and sale state as published. Both records were created 19 November 2026 and last edited 4 December 2026; both developer description fields are empty, so the names are the only official wording of what they do."
+              "text": "The table is a direct read of the official pass records — names, prices and sale state as published. The two for-sale records were created 19 November 2026 and last edited 15 December 2026; five more records, created 12–20 December 2026, are listed not for sale. Every developer description field is empty, so the names are the only official wording of what they do."
             },
             {
               "t": "data",
@@ -1297,10 +1297,10 @@
             {
               "t": "features",
               "items": [
-                "**Neither changes catch rarity.** The two records are Money and Range multipliers; no official luck pass exists in the store, so rarity stays with gun tier and the catch roll.",
+                "**Neither changes catch rarity.** The two for-sale records are Money and Range multipliers. The store also lists five records not currently for sale — x5 Mystery, x10 Luck, +50% Money, Christmas Pass Premium and Christmas Pass Plus — with no prices and empty descriptions, so nothing official says how they work.",
                 "**Neither unlocks an area.** Areas open at Range gates, and the free stands train to the same gates — the pass moves you there faster.",
                 "**They overlap the free boosts.** WINTERISCOMING doubles Money and R4NG3 doubles Training for five minutes each; a permanent x2 Money does the same job while it is held. Redeem first, buy second — see [codes](/codes).",
-                "**No bundle discount appears in the records.** Both passes together come to R$248 at the read date; nothing in the store shows a cheaper combined offer."
+                "**No bundle discount appears in the records.** Both for-sale passes cost R$149 each, R$298 together at the read date; nothing in the store shows a cheaper combined offer."
               ]
             }
           ]
@@ -1312,7 +1312,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "The store lists two passes and no bundle row. Buying both is two separate purchases at the two listed prices, which makes the three options below a real choice rather than an upsell ladder."
+              "text": "The store lists {passCount} records and no bundle row; only x2 Money and x2 Range are purchasable. Buying both is two separate purchases at R$149 each, which makes the three options below a real choice rather than an upsell ladder."
             },
             {
               "t": "data",
@@ -1359,7 +1359,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "The cheapest entry is x2 Money at R$99 — it pays off from the moment your pen holds your best earners, because it multiplies income you already have. x2 Range at R$149 earns its price the other way: it pays only against the grind you are actually doing, so it is worth more at a wall you intend to break this week than during an Index-building phase. Free play changes none of the gates: every reported area, stand tier and badge is reachable without spending Robux, slower and with more dummy time — the listing prints no paid-only content and the pass list is only these two multipliers. One more consideration the records force: because the shop sells no bundle, a player who wants both multipliers pays the two listed prices in full, so the sequence matters more than the sum — Money first while the pen is being filled, Range first only when a specific gate is blocking the collection."
+              "text": "The two for-sale passes cost the same R$149 each, so the order is about what each unlocks for your account rather than price. x2 Money pays off from the moment your pen holds your best earners, because it multiplies income you already have. x2 Range earns its price the other way: it pays only against the grind you are actually doing, so it is worth more at a wall you intend to break this week than during an Index-building phase. Free play changes none of the gates: every reported area, stand tier and badge is reachable without spending Robux, slower and with more dummy time — the listing prints no paid-only content. Because the shop sells no bundle, a player who wants both multipliers pays R$298 in total, so the sequence matters more than the sum — Money first while the pen is being filled, Range first only when a specific gate is blocking the collection."
             }
           ]
         },
@@ -1374,7 +1374,7 @@
             },
             {
               "t": "p",
-              "text": "That also explains the order the two passes are usually discussed in. x2 Money at R$99 rewards a pen that is already full; x2 Range at R$149 rewards a gate you are actively grinding. A player who is still filling slots gets more from code timing than from either purchase."
+              "text": "That also explains the order the for-sale passes are usually discussed in. x2 Money at R$149 rewards a pen that is already full; x2 Range at R$149 rewards a gate you are actively grinding. A player who is still filling slots gets more from code timing than from either purchase."
             }
           ]
         },
@@ -1385,7 +1385,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "Robux prices move by region and on promotions, and the prices above are store records read {passesDate}. Re-confirm the figure inside the in-game store on your own account before buying, and remember pass records being edited (the last edit was 4 December 2026) can mean changed terms without any patch note."
+              "text": "Robux prices move by region and on promotions, and the prices above are store records read {passesDate}. Re-confirm the figure inside the in-game store on your own account before buying, and remember pass records being edited (the for-sale records were last edited 15 December 2026) can mean changed terms without any patch note."
             }
           ]
         },
@@ -1394,15 +1394,15 @@
           "items": [
             {
               "question": "How much do the Snipe For Animals game passes cost?",
-              "answer": "The store record read on 5 December 2026 lists x2 Range at R$149 and x2 Money at R$99, both for sale. There is no bundle row, so both together come to R$248 as two separate purchases."
+              "answer": "The store record read on 23 December 2026 lists 7 passes: x2 Range and x2 Money are for sale at R$149 each, while five others are listed not for sale. There is no bundle row, so both for-sale passes come to R$298 as two separate purchases."
             },
             {
               "question": "Is there a 2x luck game pass?",
-              "answer": "No. The store record holds exactly two passes and both are multipliers, one for Range and one for Money. Rarity stays with the gun tier and the catch roll."
+              "answer": "No. No luck pass is currently for sale. The record holds {passCount} passes: x2 Range and x2 Money are for sale and both are multipliers, one for Range and one for Money; the other five are listed not for sale with empty descriptions."
             },
             {
               "question": "Do game passes stack with codes?",
-              "answer": "The records do not describe stacking. Both the passes and the active codes are spelled x2, so treat a redeem during a pass as something to check once in your own game rather than a promised x4."
+              "answer": "The records do not describe stacking. Both the for-sale passes and the active codes are spelled x2, so treat a redeem during a pass as something to check once in your own game rather than a promised x4."
             },
             {
               "question": "Does x2 Range unlock new areas?",
@@ -1410,7 +1410,7 @@
             },
             {
               "question": "Is Snipe For Animals pay to win?",
-              "answer": "Every reported gate, badge and Index stage is reachable without spending Robux; the official records show no paid-only content. The two passes buy time, not access, and the timed codes give a free sample of both effects."
+              "answer": "Every reported gate, badge and Index stage is reachable without spending Robux; the official records show no paid-only content. The two for-sale passes buy time, not access, and the timed codes give a free sample of both effects."
             }
           ]
         },
@@ -1452,7 +1452,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "The listing metadata was last updated 4 December 2026, 22:29 UTC — the day before the reported drop, the closest the public record comes to confirming something arrived. The badge set was created 1 December 2026, giving players the Collector and Master Hunter Index goals just ahead of the season. The WINTERISCOMING code — 2x Money for five minutes, confirmed by six independent dated reports on {codesDate} — carries the season's name. None of those records states a launch hour or lists new animals; that half is reporting."
+              "text": "The listing metadata now carries an update stamp of 23 December 2026, 00:58 UTC — after the reported drop, so it no longer dates the launch. The first eight badges were created on 1 December 2026, giving players the Collector and Master Hunter Index goals just ahead of the season; four more badges followed on 21 December 2026. The WINTERISCOMING code — 2x Money for five minutes, confirmed by six independent dated reports on {codesDate} — carries the season's name. None of those records states a launch hour or lists new animals; that half is reporting."
             },
             {
               "t": "checked",
@@ -1481,7 +1481,7 @@
             },
             {
               "t": "p",
-              "text": "The gap between the listing update on 4 December and the reported launch hour on 5 December is the honest state of this page: the record proves something changed, and the reporting supplies the name, the hour and the Snow gate."
+              "text": "The listing's latest update stamp comes after the reported drop, so it cannot date the launch; the badge set's 1 December creation is the last official stamp before it. The 13:00 UTC hour stays a countdown claim from player guides, and the reporting supplies the name and the Snow gate."
             }
           ]
         },
@@ -1533,7 +1533,7 @@
               "t": "steps",
               "items": [
                 "Read your current Range in the lane against the reported 50,000 Snow gate before saving toward anything.",
-                "Open the Shop code box and confirm the WINTERISCOMING timer starts; the codes page dates the string to 5 December 2026.",
+                "Open the Shop code box and confirm the WINTERISCOMING timer starts; the codes page dates the string to 23 December 2026.",
                 "Check the dummy stand menu for the Ice Dummy price — reported at $15M — before committing savings to it.",
                 "Note any winter-themed animals you catch in Snow; no agreed species list exists yet, so your own notes are the record."
               ]
@@ -1560,7 +1560,7 @@
           "items": [
             {
               "question": "When was the Snipe For Animals winter update?",
-              "answer": "Players reported the Winter is Coming! update for 5 December 2026 at 13:00 UTC, and the official listing metadata was updated on 4 December 2026 at 22:29 UTC. The exact launch hour is a player countdown, not an official stamp."
+              "answer": "Players reported the Winter is Coming! update for 5 December 2026 at 13:00 UTC; the official listing metadata now shows an update on 23 December 2026 at 00:58 UTC, after the drop. The exact launch hour is a player countdown, not an official stamp."
             },
             {
               "question": "What did the winter update add?",
@@ -1568,7 +1568,7 @@
             },
             {
               "question": "Is the WINTERISCOMING code still active?",
-              "answer": "As of 5 December 2026 it is active, backed by six independent dated reports, and grants 2x Money for five minutes. Check the codes page for any later change before relying on it."
+              "answer": "As of 23 December 2026 it is active, backed by six independent dated reports, and grants 2x Money for five minutes. Check the codes page for any later change before relying on it."
             },
             {
               "question": "What Range do I need for the Snow biome?",
@@ -1576,7 +1576,7 @@
             },
             {
               "question": "Are there new codes besides WINTERISCOMING?",
-              "answer": "R4NG3 predates the season — first reported 30 November 2026 and still active at the 5 December read. 100KCCU stays disputed and CRIMSON is expired."
+              "answer": "R4NG3 predates the season — first reported 30 November 2026 and still active at the 23 December read. 100KCCU stays disputed and CRIMSON is expired."
             }
           ]
         },

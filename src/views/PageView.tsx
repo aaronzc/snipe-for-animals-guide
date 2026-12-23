@@ -292,7 +292,7 @@ function DataPart({
             <tr key={pass.id}>
               <th scope="row">{pass.name}</th>
               <td className="num">
-                {pass.isForSale ? formatCount(pass.price_robux) : labels.notForSale}
+                {pass.isForSale && pass.price_robux != null ? formatCount(pass.price_robux) : labels.notForSale}
               </td>
               <td>
                 {pass.displayDescription || labels.noValue}
@@ -501,14 +501,14 @@ function DataPart({
 
     case "passOptions": {
       const po = ctx.dict.data.passOptions;
-      const passes = getPasses().filter((pass) => pass.isForSale);
-      const total = passes.reduce((sum, pass) => sum + pass.price_robux, 0);
+      const passes = getPasses().filter((pass) => pass.isForSale && pass.price_robux != null);
+      const total = passes.reduce((sum, pass) => sum + (pass.price_robux ?? 0), 0);
       return (
         <Table caption={caption} headers={headers} spacing={spacing}>
           {passes.map((pass) => (
             <tr key={pass.id}>
               <th scope="row">{pass.name}</th>
-              <td className="num">{formatCount(pass.price_robux)}</td>
+              <td className="num">{formatCount(pass.price_robux ?? 0)}</td>
               <td>{po.effect[pass.name] ?? labels.noValue}</td>
               <td>{po.alternative[pass.name] ?? labels.noValue}</td>
             </tr>
@@ -527,8 +527,8 @@ function DataPart({
       return (
         <PassValueCalculator
           passes={getPasses()
-            .filter((pass) => pass.isForSale)
-            .map((pass) => ({ name: pass.name, price: pass.price_robux }))}
+            .filter((pass) => pass.isForSale && pass.price_robux != null)
+            .map((pass) => ({ name: pass.name, price: pass.price_robux ?? 0 }))}
           gates={getCommunityFacts().range_gates.map((gate) => ({
             area: gate.area,
             range: gate.range,

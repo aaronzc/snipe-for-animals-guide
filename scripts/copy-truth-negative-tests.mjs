@@ -204,7 +204,7 @@ const cases = [
     mutate(dir) {
       const p = routeFile(dir, "/game-passes");
       const html = readFileSync(p, "utf8");
-      const pass = { name: "x2 Range", price: 99 }; // x2 Range costs 149; the cheapest priced pass is x2 Money at 99
+      const pass = { name: "x2 Range", price: 99 }; // the payload cheapest is x2 Range at 149; 99 is invented
       const mutated = html.replace(
         "</main>",
         `<p>${pass.name} is the cheapest pass at ${pass.price} R$.</p></main>`,
@@ -220,7 +220,7 @@ const cases = [
   },
   {
     id: "false-pass-total",
-    description: "catalogue pass total claimed as nine instead of eight",
+    description: "catalogue pass total claimed as nine instead of seven",
     mutate(dir) {
       const p = routeFile(dir, "/game-passes");
       const html = readFileSync(p, "utf8");

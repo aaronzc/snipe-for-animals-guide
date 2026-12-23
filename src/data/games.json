@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T18:35:00+08:00",
+  "checked_at": "2026-12-23T15:45:00+08:00",
   "checked_tz": "Asia/Shanghai (UTC+8)",
   "source": "https://games.roblox.com/v1/games?universeIds=10776692342",
   "game": {
@@ -14,12 +14,12 @@
       "hasVerifiedBadge": true
     },
     "description": "🦁 Welcome to Snipe for Animals!\n\nHow to Play:\n🎯 Snipe an animal from as far as you can\n💰 Keep them in your pen to earn money\n🔫 Buy better guns to catch rarer animals\n💪 Train on dummy stands to boost your Range\n🌍 Reach new areas with stronger and rarer animals",
-    "playing": 226451,
-    "visits": 32733675,
-    "favoritedCount": 527122,
+    "playing": 154427,
+    "visits": 282256499,
+    "favoritedCount": 5138608,
     "maxPlayers": 6,
     "created": "2026-11-14T19:03:12.724Z",
-    "updated": "2026-12-04T22:29:59.381Z",
+    "updated": "2026-12-23T00:58:11.451Z",
     "genre": "All",
     "genre_l1": "Simulation",
     "genre_l2": "Tycoon",
@@ -29,10 +29,13 @@
   },
   "official_facts_used": [
     "The five How-to-Play lines: snipe far / pen for money / better guns for rarer animals / dummy stands raise Range / new areas with stronger animals (listing description)",
-    "6-player servers, R15 avatar, Simulation-Tycoon genre, created 2026-11-14T19:03:12.724Z, listing metadata updated 2026-12-04T22:29:59.381Z (games API)",
-    "playing/visits/favorites are live counts read 5 December 2026 18:35 CST, not a window statistic",
+    "6-player servers, R15 avatar, Simulation-Tycoon genre, created 2026-11-14T19:03:12.724Z, listing metadata updated 2026-12-23T00:58:11.451Z (games API)",
+    "playing/visits/favorites are live counts read 23 December 2026 15:45 CST, not a window statistic",
     "Rainbow, Mystery and Colossal appear verbatim in the official badge unlock lines (badge API)"
   ],
-  "votes": null,
-  "votes_note": "No vote counts are published on this site; the listing's like/favorite count is the official engagement figure read live."
+  "votes": {
+    "upVotes": 244058,
+    "downVotes": 11589
+  },
+  "votes_note": "Vote counts from the games votes endpoint are stored for reference; the site does not render them. The listing's favourite count is the official engagement figure shown."
 }
