@@ -68,8 +68,8 @@ const cases = [
   },
   {
     id: "active-row-demoted-to-reported",
-    mutate: (dir) => setStatusCell(dir, "WINTERISCOMING", "Reported"),
-    pattern: /code WINTERISCOMING: status "Reported" must read Active/,
+    mutate: (dir) => setStatusCell(dir, "R4NG3", "Reported"),
+    pattern: /code R4NG3: status "Reported" must read Active/,
   },
   {
     id: "reward-edited",

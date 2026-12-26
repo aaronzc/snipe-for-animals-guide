@@ -11,7 +11,7 @@
     "faqHeading": "FAQ",
     "footerBlurb": "Independent fan guide for the Roblox game by Marde Studios.",
     "footerCopyright": "© {year} {siteName}",
-    "footerSources": "Data checked 23 December 2026.",
+    "footerSources": "Data checked 26 December 2026.",
     "footer": {
       "guidesAria": "Footer guides",
       "guidesHeading": "Guides",
@@ -128,7 +128,7 @@
         "x2 Range": "Doubles the Range stat"
       },
       "alternative": {
-        "x2 Money": "WINTERISCOMING — 2x Money for 5 minutes",
+        "x2 Money": "GUNDRIP — 2x Money for 5 minutes",
         "x2 Range": "R4NG3 — 2x Training for 5 minutes"
       },
       "bothName": "Both for-sale passes",
@@ -231,7 +231,7 @@
             {
               "t": "features",
               "items": [
-                "**Codes:** {activeCodeCount} strings work as of {codesDate}. `{activeCode}` doubles Money for five minutes and `R4NG3` doubles Training for five minutes. A third, `100KCCU`, is reported with disagreement, and `CRIMSON` is dead — all four rows sit on the [codes page](/codes).",
+                "**Codes:** `R4NG3` works as of {codesDate} and doubles Training for five minutes. `GUNDRIP` (Money) and `KING` (Training) are new Reported rows from a 26 December tracker check, `WINTERISCOMING` sits as Reported after a Check flag, and `100KCCU` and `CRIMSON` are expired — all six rows sit on the [codes page](/codes).",
                 "**Range is the gate:** players report area thresholds at 750, 3,000, 15,000, 50,000 and 200,000 Range, and dummy stands are the only published way to raise it. The full ladder is on the [Range page](/range).",
                 "**Passes:** the store lists {passCount} game passes; x2 Range and x2 Money are for sale at R$149 each, and the other five are listed not for sale. Prices and decision help are on [game passes](/game-passes).",
                 "**Badges:** the game carries {badgeCount} official badges. {badgeTopName} sits at a {badgeTopRate} lifetime award share and {badgeWallName} at {badgeWallRate} — the exact counts are on [badges](/badges).",
@@ -332,7 +332,7 @@
           "items": [
             {
               "question": "How do I enter a code in Snipe For Animals?",
-              "answer": "Open the Shop button on the left side of the screen, scroll to the box labelled Enter code here, type the string and press REDEEM. WINTERISCOMING and R4NG3 work as of 23 December 2026; the codes page keeps the current status of every row."
+              "answer": "Open the Shop button on the left side of the screen, scroll to the box labelled Enter code here, type the string and press REDEEM. R4NG3 is confirmed working as of 26 December 2026, with GUNDRIP, KING and WINTERISCOMING listed as Reported; the codes page keeps the current status of every row."
             },
             {
               "question": "What does Range limit?",
@@ -386,14 +386,14 @@
     "/codes": {
       "meta": {
         "title": "Snipe For Animals Codes (December 2026)",
-        "description": "The Snipe For Animals codes working as of 23 December 2026, what each boost gives, how to redeem them in the Shop, and why a rejected code fails.",
+        "description": "The Snipe For Animals codes working as of 26 December 2026, what each boost gives, how to redeem them in the Shop, and why a rejected code fails.",
         "h1": "Snipe For Animals Codes"
       },
       "blocks": [
         {
           "t": "title",
           "kicker": "Working codes checked {codesDate}",
-          "lead": "Two strings work on {codesDate}: {activeCode} and {secondActiveCode}. Each row in the table gives the reward the reports agree on, when the string was first seen, and the caveat that belongs to that reward. The official listing prints no codes, so the rows come from public player reports checked on the date shown — and the two rows that are not fully agreed say exactly what disagrees."
+          "lead": "One string is confirmed by two or more dated reports on {codesDate}: `R4NG3` (Training). Two more are new Reported rows resting on one dated tracker check from 26 December 2026 — `GUNDRIP` (Money) and `KING` (Training) — and `WINTERISCOMING` now sits as Reported after the tracker marked it Check. Each row in the table gives the reward the reports agree on, when the string was first seen, and the caveat that belongs to that reward. The official listing prints no codes, so the rows come from public player reports checked on the date shown."
         },
         {
           "t": "section",
@@ -432,7 +432,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "`CRIMSON` is the dead one: reports from 30 November to 4 December 2026 say the box now rejects it, after granting 1 Lucky Snipe during its window. `100KCCU` sits between states — two guides listed it working on 3 December, one marked it retired the same day, and a tracker vote leans against it. The table keeps both with their dates so you can decide in seconds, not by hunting five pages."
+              "text": "`CRIMSON` is the dead one: reports from 30 November to 4 December 2026 say the box now rejects it, after granting 1 Lucky Snipe during its window. `100KCCU` is now expired too — guides disagreed in early December and the dated tracker row on 26 December 2026 marks it Expired. The table keeps both with their dates so you can decide in seconds, not by hunting five pages."
             },
             {
               "t": "p",
@@ -496,7 +496,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "The two boosts feed two different bottlenecks. WINTERISCOMING doubles what your pen pays per second, so it is worth the most the moment your slots are full of your best earners — run it after an Equip Best, not against an empty pen. R4NG3 doubles dummy-stand Range XP, so it belongs at the stands with a clear block of minutes ahead of you."
+              "text": "The boosts feed two different bottlenecks. GUNDRIP doubles what your pen pays per second, so it is worth the most the moment your slots are full of your best earners — run it after an Equip Best, not against an empty pen. R4NG3 doubles dummy-stand Range XP, so it belongs at the stands with a clear block of minutes ahead of you."
             },
             {
               "t": "p",
@@ -511,12 +511,12 @@
           "parts": [
             {
               "t": "p",
-              "text": "A boost code is a five-minute window, not a permanent unlock. Both active rows double one number for five minutes: WINTERISCOMING doubles Money and R4NG3 doubles Training. The timer starts when the code is accepted, so the value of a code is decided by what your account is doing during those minutes."
+              "text": "A boost code is a five-minute window, not a permanent unlock. The top rows double one number for five minutes: GUNDRIP doubles Money and R4NG3 doubles Training. The timer starts when the code is accepted, so the value of a code is decided by what your account is doing during those minutes."
             },
             {
               "t": "features",
               "items": [
-                "**Redeem WINTERISCOMING with a full pen.** Pen animals pay every second, so a doubled trickle only multiplies income that already exists. Redeem it first, then keep catching while the timer runs.",
+                "**Redeem GUNDRIP with a full pen.** Pen animals pay every second, so a doubled trickle only multiplies income that already exists. Redeem it first, then keep catching while the timer runs.",
                 "**Redeem R4NG3 at a dummy stand, not in the lane.** The row says the boost applies to dummy-stand Range training only; a training boost spent sniping catches nothing extra.",
                 "**A rejected string starts no timer.** If the box refuses a code, nothing is running. Check capitalisation and the digit 3 in R4NG3 before retrying.",
                 "**Permanent doubles live on the pass page.** x2 Money at R$149 and x2 Range at R$149 do the same doubling without a timer, so a player holding unused codes has a free trial of both effects."
@@ -533,7 +533,7 @@
           "items": [
             {
               "question": "Are the Snipe For Animals codes still working?",
-              "answer": "As of 23 December 2026, WINTERISCOMING and R4NG3 are active, each backed by six independent dated reports. 100KCCU is disputed — two guides listed it working on 3 December and one marked it retired the same day — and CRIMSON is expired."
+              "answer": "As of 26 December 2026, R4NG3 is active, backed by six independent dated reports. GUNDRIP and KING are new Reported rows resting on one dated tracker check from 26 December 2026, and WINTERISCOMING now sits as Reported because the tracker moved it to Check. 100KCCU and CRIMSON are expired."
             },
             {
               "question": "Why does R4NG3 use a number?",
@@ -1299,7 +1299,7 @@
               "items": [
                 "**Neither changes catch rarity.** The two for-sale records are Money and Range multipliers. The store also lists five records not currently for sale — x5 Mystery, x10 Luck, +50% Money, Christmas Pass Premium and Christmas Pass Plus — with no prices and empty descriptions, so nothing official says how they work.",
                 "**Neither unlocks an area.** Areas open at Range gates, and the free stands train to the same gates — the pass moves you there faster.",
-                "**They overlap the free boosts.** WINTERISCOMING doubles Money and R4NG3 doubles Training for five minutes each; a permanent x2 Money does the same job while it is held. Redeem first, buy second — see [codes](/codes).",
+                "**They overlap the free boosts.** GUNDRIP doubles Money and R4NG3 doubles Training for five minutes each; a permanent x2 Money does the same job while it is held. Redeem first, buy second — see [codes](/codes).",
                 "**No bundle discount appears in the records.** Both for-sale passes cost R$149 each, R$298 together at the read date; nothing in the store shows a cheaper combined offer."
               ]
             }
@@ -1327,7 +1327,7 @@
             },
             {
               "t": "p",
-              "text": "The free alternatives are the two working codes, each a five-minute version of the same multiplier. A player who has not redeemed them yet already owns a short trial of both effects before spending anything."
+              "text": "The free alternatives are the working and reported codes, each a five-minute version of the same multiplier. A player who has not redeemed them yet already owns a short trial of both effects before spending anything."
             }
           ]
         },
@@ -1533,7 +1533,7 @@
               "t": "steps",
               "items": [
                 "Read your current Range in the lane against the reported 50,000 Snow gate before saving toward anything.",
-                "Open the Shop code box and confirm the WINTERISCOMING timer starts; the codes page dates the string to 23 December 2026.",
+                "Open the Shop code box and confirm the WINTERISCOMING timer starts; the codes page now lists the string as Reported after a 26 December Check flag.",
                 "Check the dummy stand menu for the Ice Dummy price — reported at $15M — before committing savings to it.",
                 "Note any winter-themed animals you catch in Snow; no agreed species list exists yet, so your own notes are the record."
               ]
@@ -1568,7 +1568,7 @@
             },
             {
               "question": "Is the WINTERISCOMING code still active?",
-              "answer": "As of 23 December 2026 it is active, backed by six independent dated reports, and grants 2x Money for five minutes. Check the codes page for any later change before relying on it."
+              "answer": "As of 26 December 2026 it is Reported rather than Active: six dated reports confirmed it through 23 December 2026, and the 26 December tracker check marks it Check. It grants 2x Money for five minutes when accepted — confirm the timer in the Shop box before relying on it."
             },
             {
               "question": "What Range do I need for the Snow biome?",
@@ -1576,7 +1576,7 @@
             },
             {
               "question": "Are there new codes besides WINTERISCOMING?",
-              "answer": "R4NG3 predates the season — first reported 30 November 2026 and still active at the 23 December read. 100KCCU stays disputed and CRIMSON is expired."
+              "answer": "Yes. GUNDRIP (2x Money) and KING (2x Training) are new Reported rows from a 26 December 2026 tracker check. R4NG3 predates the season — first reported 30 November 2026 and still Active. 100KCCU and CRIMSON are expired."
             }
           ]
         },

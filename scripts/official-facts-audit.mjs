@@ -3,7 +3,7 @@
  * and every visible fact table must equal its own payload rows.
  *
  *   payload  — universe/place/group ids, 5 badges with award counts, 8 priced
- *              passes all for sale, 2 active code rows, community facts without
+ *              passes all for sale, 1 active code row + 3 reported, 2 expired, community facts without
  *              fabricated event/ending frameworks.
  *   built    — /game-passes pass table (Pass | Price | What it does | Sale),
  *              /badges record table (Icon | Badge | Unlock | Times awarded |
@@ -94,12 +94,12 @@ export function auditPayloads(cwd = process.cwd()) {
   if (facts.instruments !== undefined) errors.push("instruments must not exist on this site");
   if (facts.animals !== undefined) errors.push("the wake-up animals frame must not exist on this site");
 
-  if ((codes.codes || []).length !== 4) errors.push(`expected 4 code rows, found ${(codes.codes || []).length}`);
+  if ((codes.codes || []).length !== 6) errors.push(`expected 6 code rows, found ${(codes.codes || []).length}`);
   const active = (codes.codes || []).filter((c) => c.status === "active").map((c) => c.string);
-  if (JSON.stringify(active) !== JSON.stringify(["WINTERISCOMING", "R4NG3"]))
-    errors.push(`active codes [${active.join(", ")}] != [WINTERISCOMING, R4NG3]`);
-  if ((codes.expired || []).length !== 1 || codes.expired[0]?.string !== "CRIMSON")
-    errors.push(`expected exactly one expired row CRIMSON, found ${JSON.stringify((codes.expired || []).map((e) => e.string))}`);
+  if (JSON.stringify(active) !== JSON.stringify(["R4NG3"]))
+    errors.push(`active codes [${active.join(", ")}] != [R4NG3]`);
+  if ((codes.expired || []).length !== 2 || codes.expired.map((e) => e.string).join(",") !== "100KCCU,CRIMSON")
+    errors.push(`expected expired rows 100KCCU,CRIMSON, found ${JSON.stringify((codes.expired || []).map((e) => e.string))}`);
   return errors;
 }
 

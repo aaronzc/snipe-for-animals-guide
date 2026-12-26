@@ -1,21 +1,23 @@
 {
-  "checked_at": "2026-12-23T15:45:00+08:00",
+  "checked_at": "2026-12-26T12:45:00+08:00",
   "checked_tz": "Asia/Shanghai (UTC+8)",
   "official_listing": {
-    "checked_at": "2026-12-23T15:45:00+08:00",
+    "checked_at": "2026-12-26T12:45:00+08:00",
     "source": "https://www.roblox.com/games/134649509355224/Snipe-For-Animals",
     "listing_description_contains_code_strings": false,
-    "note": "The official listing description explains the loop only; it prints no promo codes. Every code row below comes from dated public player reports and trackers, cross-checked on 23 December 2026."
+    "note": "The official listing description explains the loop only; it prints no promo codes (re-read 26 December 2026). Every code row below comes from dated public player reports and trackers, cross-checked on 26 December 2026."
   },
   "publication_rule": "Active requires 2+ independent dated confirmations that the code works (six agree on both active rows here). Rows where dated reports disagree ship as Reported with the disagreement stated. Expired requires 2+ dated reports that the box rejects the code.",
   "publishable_new_codes": [
-    "WINTERISCOMING",
-    "R4NG3"
+    "GUNDRIP",
+    "KING",
+    "R4NG3",
+    "WINTERISCOMING"
   ],
   "redemption": {
     "tier": "T1",
     "independent_confirmations": 4,
-    "checked_at": "2026-12-23T15:45:00+08:00",
+    "checked_at": "2026-12-26T12:45:00+08:00",
     "steps": [
       "Launch Snipe For Animals from its Roblox game page.",
       "Click the Shop button on the left side of the screen.",
@@ -26,37 +28,62 @@
   },
   "codes": [
     {
-      "string": "WINTERISCOMING",
-      "reward": "2x Money for 5 minutes",
-      "status": "active",
-      "publication_verdict": "confirmed",
-      "first_reported": "2026-12-02",
-      "checked_at": "2026-12-23",
-      "independent_confirmations": 6,
-      "expired": false,
-      "reward_note": "The boost doubles pen cash while it runs; redeem it during an active hunting session so the five minutes are not wasted."
-    },
-    {
       "string": "R4NG3",
       "reward": "2x Training for 5 minutes",
       "status": "active",
       "publication_verdict": "confirmed",
       "first_reported": "2026-11-30",
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-26",
       "independent_confirmations": 6,
       "expired": false,
       "reward_note": "Applies to dummy-stand Range XP only. The string uses the digit 3, not the letter E."
     },
     {
+      "string": "GUNDRIP",
+      "reward": "2x Money for 5 minutes",
+      "status": "reported",
+      "publication_verdict": "single_report",
+      "first_reported": "2026-12-26",
+      "checked_at": "2026-12-26",
+      "independent_confirmations": 1,
+      "expired": false,
+      "reward_note": "One dated tracker row checked it Active on 26 December 2026; a second dated confirmation would move it to Active here.",
+      "verify_in_game": "Open the Shop code box, redeem it with a full pen, and confirm the timer doubles pen income for five minutes."
+    },
+    {
+      "string": "KING",
+      "reward": "2x Training for 5 minutes",
+      "status": "reported",
+      "publication_verdict": "single_report",
+      "first_reported": "2026-12-26",
+      "checked_at": "2026-12-26",
+      "independent_confirmations": 1,
+      "expired": false,
+      "reward_note": "One dated tracker row checked it Active on 26 December 2026; a second dated confirmation would move it to Active here.",
+      "verify_in_game": "Redeem it at a dummy stand and confirm the timer doubles dummy-stand Range training for five minutes."
+    },
+    {
+      "string": "WINTERISCOMING",
+      "reward": "2x Money for 5 minutes",
+      "status": "reported",
+      "publication_verdict": "needs_recheck",
+      "first_reported": "2026-12-02",
+      "checked_at": "2026-12-26",
+      "independent_confirmations": 1,
+      "expired": false,
+      "reward_note": "Six dated reports confirmed it through 23 December 2026; the 26 December tracker check now marks it Check, so it sits as Reported.",
+      "verify_in_game": "Open the Shop code box and confirm the timer starts before relying on the boost."
+    },
+    {
       "string": "100KCCU",
       "reward": "1 Lucky Snipe (reported)",
-      "status": "reported",
-      "publication_verdict": "disputed",
+      "status": "expired",
+      "publication_verdict": "expired",
       "first_reported": "2026-12-02",
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-26",
       "independent_confirmations": 0,
-      "expired": false,
-      "reward_note": "Dated reports disagree: two guides listed it working on 3 December, one marked it retired the same day, and a tracker vote share sits near 9% working. Try it once in the Shop box; if it is rejected, treat it as retired."
+      "expired": true,
+      "reward_note": "A dated tracker row on 26 December 2026 marks it Expired; earlier reports had already disagreed."
     },
     {
       "string": "CRIMSON",
@@ -64,13 +91,19 @@
       "status": "expired",
       "publication_verdict": "expired",
       "first_reported": "2026-11-30",
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-26",
       "independent_confirmations": 0,
       "expired": true,
       "reward_note": "Dated reports from 30 November to 4 December say the code box now rejects it."
     }
   ],
   "expired": [
+    {
+      "string": "100KCCU",
+      "reward": "1 Lucky Snipe (reported)",
+      "expired_by": "2026-12-26",
+      "note": "A dated tracker row on 26 December 2026 marks it Expired."
+    },
     {
       "string": "CRIMSON",
       "reward": "1 Lucky Snipe (it granted)",
